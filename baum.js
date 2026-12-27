@@ -30,7 +30,7 @@ const BAUMK={
  ring:{x:240,y:402,max:40,s:'baum2',n:'Jahresring',t:p=>p+' % mehr Leben, Schaden und Pflanzenkraft',ab:20}};
 const zahlK=n=>(''+Math.round(n*10)/10).replace('.',','),lichtT=(o,p)=>p*6+' % mehr Schaden und '+p*5+' % weniger erlittener Schaden '+o;
 const B=id=>S.baum[id]||0,baumSumme=()=>Object.values(S.baum).reduce((a,b)=>a+b,0),ringK=()=>1+B('ring')*.01;
-const lichtHier=()=>{const z=Z=='welt'?H?gebiet(H.x,H.y):0:DG?DG.z:0;return z>0?B('li'+(z-1)):0};
+const lichtHier=()=>{const z=Z=='welt'?H?gebiet(H.x,H.y):0:DG?dgZ():0;return z>0?B('li'+(z-1)):0};
 // Warum geht es noch nicht? Leerer Text heißt: man kann hier einen Punkt setzen
 function baumNein(id){const q=BAUMK[id];if(B(id)>=q.max)return'Ganz ausgewachsen.';if(q.oder&&B(q.oder))return'Du hast dich für „'+BAUMK[q.oder].n+'“ entschieden. Beim Neuverteilen kannst du wechseln.';if(q.licht!==undefined&&!S.dst[q.licht])return'Diesen Zweig öffnet erst: '+GT[DU[q.licht].boss].n+'.';if(q.ab&&baumSumme()<q.ab)return'Wächst, sobald '+q.ab+' Punkte im Baum stecken.';if(q.von){let ok=false,t=[];for(let i=0;i<q.von.length;i+=2){if(B(q.von[i])>=q.von[i+1])ok=true;t.push(q.von[i+1]>1?q.von[i+1]+' Punkte in „'+BAUMK[q.von[i]].n+'“':'„'+BAUMK[q.von[i]].n+'“')}if(!ok)return'Braucht '+t.join(' oder ')+'.'}return S.pkt<1?'Du hast keinen Punkt frei. Mit jedem Level kommt einer dazu.':''}
 const baumZu=id=>{const q=BAUMK[id];if(q.licht!==undefined)return!S.dst[q.licht];if(q.ab)return baumSumme()<q.ab;if(!q.von)return false;for(let i=0;i<q.von.length;i+=2)if(B(q.von[i])>=q.von[i+1])return false;return true};
@@ -69,7 +69,7 @@ const SPANNE=[[3,15],[12,26],[21,36],[30,46],[39,60]];
 const drall=z=>{const[a,b]=SPANNE[z]||SPANNE[0];return cl(S.lv,a,b)-a};
 const MITHP=[.11,.085,.075,.07,.065],MITD=[.055,.05,.045,.045,.04];
 // Tempo der Angriffe: höhere Level lassen weniger Pause, spätere Gebiete auch
-const hast=()=>{const z=Z=='welt'?Math.max(0,gebiet(H.x,H.y)):DG.z;return Math.max(.62,1-drall(z)*.014-z*.045)};
+const hast=()=>{const z=Z=='welt'?Math.max(0,gebiet(H.x,H.y)):dgZ();return Math.max(.62,1-drall(z)*.014-z*.045)};
 /* Anführer und Streuner mit Namen haben je Gebiet eine eigene Art. Das ist die neue Aufgabe jedes Gebiets. */
 const ANFART=[{n:'Rindenpanzer',c:'#c89058',t:'Der Anführer trägt einen Panzer aus Rinde. Drehschlag, dritter Hieb und Pflanzen brechen ihn.'},{n:'Giftblut',c:'#a8e040',t:'Der Anführer hat Gift im Blut. Geh weg, sobald er fällt.'},{n:'Nebelhaut',c:'#80d8d0',t:'Der Nebel heilt diesen Anführer. Lass ihm keine Pause, sonst wächst alles nach.'},{n:'Glutspur',c:'#ff9040',t:'Der Boden brennt, wo dieser Anführer läuft. Bleib nicht in seiner Spur stehen.'},{n:'Schattensprung',c:'#b070f0',t:'Dieser Anführer verschwindet und taucht hinter dir auf. Dreh dich um!'}];
 function artGeben(e,z){if(S.lv<4||e.d.boss)return;e.art=z;if(z==0||z>1&&e.mini){e.rind=e.rmx=e.mx*.28}}
@@ -82,7 +82,7 @@ function artTot(e){if(e.art==1){flaechen.push({pfuetze:1,x:e.x,y:e.y,r:92,t:0,d:
  if(e.gr==1.25&&e.lager){let n=0;for(const o of gegner)if(o!=e&&o.lager==e.lager&&o.d.schwach){o.angst=5;n++}if(n)zahl(e.x,e.y-130,'Die Kleinen fliehen!','#c8f060');furchtMerken(e,n)}}
 /* Pflanzen sind dort am stärksten, wo sie wachsen */
 const HEIMAT={};for(const p of POI)if(p.p)HEIMAT[p.p]=p.z;BOSSPFL.forEach((p,z)=>HEIMAT[p]=z+1);
-const heimK=p=>HEIMAT[p]>0&&H&&HEIMAT[p]==(Z=='welt'?gebiet(H.x,H.y):DG.z)?1.3:1;
+const heimK=p=>HEIMAT[p]>0&&H&&HEIMAT[p]==(Z=='welt'?gebiet(H.x,H.y):dgZ())?1.3:1;
 /* Flüche für Dungeons: freiwillig schwerer, dafür mehr Beute */
 const FLUCH={zorn:['Fluch des Zorns','Gegner machen 40 % mehr Schaden.'],eile:['Fluch der Eile','Gegner greifen viel schneller an.'],durst:['Fluch des Durstes','Mondwasser heilt nur halb so viel.']};
 let fluchN=[];const fluchAn=k=>!!DG&&fluchN.includes(k),fluchLohn=()=>1+.4*(DG?fluchN.length:0);

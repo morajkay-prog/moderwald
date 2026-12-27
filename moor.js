@@ -7,7 +7,7 @@ PF.lotus={n:'Moorlotus',cd:22,p:'Seerosen tragen dich: Du läufst draußen über
 HEIMAT.lotus=2;let LOTUS=0;const BLATT=[];
 function lotusBlute(){LOTUS=2;H.unv=Math.max(H.unv,2.1);H.gift=0;H.lahm=0;H.fest=0;H.wurz=0;H.egel=0;heil(hpMax()*.22*Math.min(1.6,pm('lotus')/pm_()));for(let i=flaechen.length;i--;)if((flaechen[i].feuer||flaechen[i].pfuetze||flaechen[i].gift)&&hyp(flaechen[i].x-H.x,flaechen[i].y-H.y)<200)flaechen.splice(i,1);for(let i=0;i<16;i++)funke(H.x+rnd(-40,40),H.y-rnd(90),'#ffd0f0');T.pflanze();return true}
 Object.assign(AUSR,{laterne:{m:'salz',i:'lampe',n:'Nebellaterne',t:l=>'Du siehst im dichten Nebel '+l*20+' % weiter und nimmst nachts '+l*3+' % weniger Schaden'},rinde:{m:'salz',i:'i_salz',n:'Salzrinde',t:l=>l*2+' % weniger Schaden, im Nebelmoor '+l*6+' %. Schlamm hält dich kürzer'},tropfen:{m:'salz',i:'i_mond',n:'Salztropfen',t:l=>'Mondwasser heilt '+l*6+' % mehr'}});
-const imMoor=()=>Z=='welt'?gebiet(H.x,H.y)==2:DG&&DG.z==2;
+const imMoor=()=>Z=='welt'?gebiet(H.x,H.y)==2:DG&&dgZ()==2;
 const salzK=()=>(1-(H&&imMoor()?.06:.02)*ausr('rinde'))*(H&&Z=='welt'&&nacht()>.4?1-.03*ausr('laterne'):1),zweigK=()=>S.leb.fl.zweig?.85:1,augeK=()=>hatD('hexenauge')?1.12:1;
 Object.assign(DINGE,{hexenauge:['Auge der Reiherhexe','12 % mehr Schaden'],sehne:['Dornensehne','8 % stärkere Pflanzenfähigkeiten'],hut:['Hut mit Fußspuren','8 % mehr Erfahrung']});
 function salz(n,x,y){S.inv.salz+=n;T.nimm();zahl(x||H.x,(y||H.y)-110,'+'+n+' Moorsalz','#e0f0f0')}
@@ -22,7 +22,7 @@ const MORTE=(()=>{const alle=[],r=zufall(4321),such=ortSuche(2,alle),W=(x,y)=>[w
  L.flasche=[0,1,4,7,9,11,13,17,18,19].map(i=>[SEEN[i][0]+30,SEEN[i][1]+SEEN[i][3]+26,Math.max(0,gebiet(SEEN[i][0],SEEN[i][1]))]);return L})();
 const moorOrte=()=>[...[...['lotus','hexe','haus','kind'].map(k=>MORTE[k]),...MORTE.mutter,...MORTE.insel.map(s=>[s[0],s[1]+s[3]])].filter(Boolean).map(p=>({x:p[0],y:p[1],t:'dg'})),...[...MORTE.spur,...MORTE.heim,...MORTE.salz,...MORTE.gas,...MORTE.schlamm,...MORTE.flasche].filter(Boolean).map(p=>({x:p[0],y:p[1],t:'dk'}))];
 function moorWelt(o){JAGD=null;SPOREN.length=BLATT.length=HELFER.length=0;
- if(MORTE.lotus){pflanzeSetzen(o,'lotus',...MORTE.lotus);for(let i=0;i<3;i++)NEST.push({t:GEB[2].mob[i],x:MORTE.lotus[0]+(i-1)*140,y:MORTE.lotus[1]+110,z:2,tot:0})}
+ if(MORTE.lotus){pflanzeSetzen(o,'lotus',...MORTE.lotus);if(!FUND.lotus.da)for(let i=0;i<3;i++)NEST.push({t:GEB[2].mob[i],x:MORTE.lotus[0]+(i-1)*140,y:MORTE.lotus[1]+110,z:2,tot:0})}
  for(const[x,y]of MORTE.mutter)NEST.push({t:'mutter',x,y,z:2,mini:1,gr:1.15,hpx:3,name:'Modermutter',tot:0});
  for(const[x,y]of MORTE.salz){const d=o.D('salzstein',x,y),l=o.L(x,y-20,120,'weiss',.7);o.F(x,y-6,24,14);const setz=()=>{l.k=.7;const t=o.T(x,y+14,80,'Moorsalz abschlagen',()=>{nah=null;o.tun.weg(t);l.k=.1;rausch(.1,.12,2600);salz(1+(rnd()<.35?1:0));spaeter.push({t:900,f:setz})},{sym:'hand'})};setz()}
  for(const[a,L]of[['gas',MORTE.gas],['schlamm',MORTE.schlamm]])for(const[x,y]of L){const h={a,x,y,z:0,t:0,ph:(x*7+y)%60/10};h.d=o.D(a,x,y,a=='schlamm'?{flach:1}:{klein:1});HAZ.add(h)}

@@ -48,7 +48,7 @@ FENSTER.zeichnung=(b,kopf,P,[z])=>{const k=(S.leb.fl.kampf||{})[z],bo=DU[z].boss
  P('Mit Kreide gezeichnet, von jemandem, der sich gut versteckt hat. Du gegen '+GT[bo].n.replace(/^Der /,'den ').replace(/^Die /,'die ')+'.',k?'Du warst Level '+k.lv+(k.eq.length?' und hattest '+k.eq.map(p=>PF[p].n).join(' und ')+' dabei':'')+'. Es dauerte '+(k.t>90?Math.round(k.t/60)+' Minuten':k.t+' Sekunden')+'.'+(k.hp<25?' Am Ende warst du selbst kaum noch zu sehen.':''):'Darunter sind Striche. Jemand hat mitgezählt, wie oft du hingefallen bist.')};
 
 /* ---------- Die geheime Eishöhle ---------- */
-const EIS={dn:'Eishöhle',n:'Eishöhle',lv:31,dg:XORTE[2].eis||[wx(10600),wy(2400)]},dgOrt=()=>GEB[DG.z]||EIS,dgGF=()=>DG.z==5?GF[3]:GF[DG.z];
+const EIS={dn:'Eishöhle',n:'Eishöhle',lv:31,dg:XORTE[2].eis||[wx(10600),wy(2400)]},dgOrt=()=>GEB[DG.z]||MINIDG[DG.z]||EIS,dgZ=()=>DG.z>5?MINIDG[DG.z].z:DG.z,dgGF=()=>DG.z==5?GF[3]:GF[dgZ()];
 DU[5]={k:'eis',ein:'eiseingang',mob:['leiche','wolf','hexe','skelett'],boss:'frost',falle:'stachel',amb:[118,146,182],li:'blau'};
 GT.frost={n:'Der Frostgärtner',hp:1500,dmg:17,spd:56,art:'boss',xp:320,r:48,boss:1,akt:[0,1,2,3],akt2:[6,9,10,6],ruf:'wolf',g:3};WER.frost=['Der Frostgärtner','frost'];
 RAEUME[5]={w:2760,h:3640,intro:'Alles ist gefroren, auch die Toten. Bleib nicht zu lange im selben Raum.',info:'Trag das Feuer zu drei Schalen. Feuer taut auch Gegner auf.',start:[1350,3320],vor:[1350,1800],brunnen:[1180,1760],

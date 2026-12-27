@@ -87,7 +87,7 @@ function gegnerSchritt(e,dt){if(e.eis>0)return eisSchritt(e,dt);if(e.t=='puppe')
  if(e.z=='heim'){const a=e.hx-e.x,b=e.hy-e.y;e.hz=(e.hz||0)+dt;if(hyp(a,b)<24||e.hz>9){e.z='ruhe';e.hz=0;e.hp=e.mx;return}lauf(a,b,v*1.2);if(q<(drau?150:240)&&H.hp>0&&hyp(a,b)<(drau?300:500)&&!(Z=='welt'&&inDorf(H.x,H.y)))e.z='jagd';return}
  if(e.z=='jagd'){if(!e.raum&&Z=='welt'&&(inDorf(H.x,H.y)||hyp(e.hx-e.x,e.hy-e.y)>(e.leb?1400:560))){e.z='heim';e.hz=0;return}
   e.pau=e.pau||{};for(const k in e.pau)if((e.pau[k]-=dt)<0)delete e.pau[k];
-  if(e.zt<0&&!e.haengt&&(angreifer()<(drau?((CAMP[e.cw]?.zug||(S.lv<4?1:2))+(e.cw>1&&drall(Math.max(0,gebiet(H.x,H.y)))>5?1:0)):gegner.length>5?3:2)||e.mini)){for(const a of e.mini?R.an.slice().sort(()=>rnd()-.5):R.an){const A=ANG[a];if(q<=A.bis*(e.gr>1.3?1.2:1)&&q>=(A.von||0)&&!e.pau[a]&&(!A.wenn||A.wenn(e))){if(A.pause)e.pau[a]=A.pause;e.zwei=0;ausholen(e,a,A.wind);return}}}
+  if(e.zt<0&&!e.haengt&&(angreifer()<(drau?((CAMP[e.cw]?.zug||(S.lv<4?1:2))+(e.cw>1&&drall(Math.max(0,gebiet(H.x,H.y)))>5?1:0)):gegner.length>5?3:2)||e.mini)){for(const a of e.nest&&e.nest.an?e.nest.an:e.mini?R.an.slice().sort(()=>rnd()-.5):R.an){const A=ANG[a];if(q<=A.bis*(e.gr>1.3?1.2:1)&&q>=(A.von||0)&&!e.pau[a]&&(!A.wenn||A.wenn(e))){if(A.pause)e.pau[a]=A.pause;e.zwei=0;ausholen(e,a,A.wind);return}}}
   const s=(e.ks=e.ks||(rnd()<.5?-1:1));e.kt=(e.kt||rnd(1,3))-dt;if(e.kt<0){e.kt=rnd(1.2,3);e.ks=-s}
   const W=R.weg=='drauf'?48+e.r:R.weg=='kreis'?165:R.weg=='fern'?215:260;
   if(R.weg=='drauf'){if(e.offen>0)return;if(q>W)lauf(dx,dy,v);else lauf(-dy*s,dx*s,v*.3)}

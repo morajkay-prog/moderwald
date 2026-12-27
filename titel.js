@@ -15,7 +15,7 @@ function wolkeHolen(d){let neuer=0;for(let n=1;n<4;n++){const r=d[n>1?'s'+n:'s']
 
 /* ---------- Szenenbilder ---------- */
 // Gelieferte Bilder liegen in b/. Fehlt eines, wird die Szene aus den Figuren des Spiels gestellt
-const SBILD=new Set(['titel','prolog1','prolog2','prolog3','prolog4','prolog5','prolog6','ende1','ende2','ende3']);
+const SBILD=new Set(['titel','prolog1','prolog2','prolog3','prolog4','prolog5','prolog6','ende1','ende2','ende3','ende4']);
 const STELL={titel:{f:['#0c1220','#26384a'],m:[['urbaum',290,176,.62],['tot1',40,186,.8],['tot1',378,188,.7],['held1',120,178,1.3]],n:1},
  prolog1:{f:['#5a8a9a','#a8c878'],b:'#4c6a34',m:[['urbaum',200,172,.66],['blumen1',90,180,1],['blumen2',300,184,1],['blumen3',130,190,1]]},
  prolog2:{f:['#7a9a78','#d8c078'],b:'#54703a',m:[['urbaum',330,160,.5],['held3',150,176,1.6],['setzling',210,182,1.2],['setzling',245,184,1],['setzling',275,182,.9]]},

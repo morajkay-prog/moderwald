@@ -7,13 +7,13 @@ const inRaum=(q,x,y,m=0)=>x>q.x0+m&&x<q.x1-m&&y>q.y0+m&&y<q.y1-m&&(!q.o||inOval(
 const nass=w=>!DG.an[w.weg];
 // Fester Boden, ohne Rücksicht auf Tore und Wasser
 const dgBoden=(x,y)=>DG.lauf.some(r=>x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1&&(!r.o||inOval(r,x,y)));
-const dgFlug=(x,y)=>dgBoden(x,y)&&!DG.tore.some(t=>!t.auf&&(t.quer?Math.abs(x-t.x)<32&&Math.abs(y-t.y)<90:Math.abs(y-t.y)<32&&Math.abs(x-t.x)<90));
+const dgFlug=(x,y)=>dgBoden(x,y)&&!(DG.sperr&&DG.sperr(x,y))&&!DG.tore.some(t=>!t.auf&&(t.quer?Math.abs(x-t.x)<32&&Math.abs(y-t.y)<90:Math.abs(y-t.y)<32&&Math.abs(x-t.x)<90));
 const dgOk=(x,y)=>dgFlug(x,y)&&!DG.wasser.some(w=>x>w.x0&&x<w.x1&&y>w.y0&&y<w.y1&&nass(w));
 // Punkt in den Bossraum holen
 function imBossraum(x,y){const q=DG.boss,mx=(q.x0+q.x1)/2,my=(q.y0+q.y1)/2;x=cl(x,q.x0+60,q.x1-60);y=cl(y,q.y0+90,q.y1-40);for(let i=0;i<20&&!inRaum(q,x,y,50);i++){x=lerp(x,mx,.1);y=lerp(y,my,.1)}return[x,y]}
 
 function baueDungeon(z,stufe){const B=dgPlan(z,stufe),du=DU[z],r=zufall(z*97+stufe*13+5),sp=stufe%2==0,X=x=>sp?B.w-x:x,o=new Ort(B.w,B.h),raum=[],lauf=[],key=z+'_'+stufe;
- S.dgs=S.dgs||{};if(S.dgs.k!=key)S.dgs={k:key,an:[]};
+ S.dgs=S.dgs||{};if(S.dgs.k!=key){const alt=S.dgs;S.dgs=S.dgalt&&S.dgalt.k==key?S.dgalt:{k:key,an:[]};if(z>5!=+(alt.k||'0')[0]>5)S.dgalt=alt}
  const D=DG={z,stufe,B,o,X,sp,lauf,raum,fallen:[],tore:[],wasser:[],an:{},dinge:[],R:{},gesehen:{},welle:0,ver:0,amb:B.amb||du.amb,sand:[]};for(const k of S.dgs.an)D.an[k]=1;const F=D.fest=!!(S.vor==key);
  if(F)for(const q of B.dinge)if(q.z)D.an[q.z]=1;
  for(const n in B.raeume){const q=B.raeume[n],[a,y0,b,y1]=q.r,x0=X(sp?b:a),x1=x0+b-a;raum.push([x0/2,y0/2,(b-a)/2,(y1-y0)/2,q.tep?1:0,X((a+b)/2)/2,q.o?1:0,q.boden||'']);const R={id:n,n:q.n,x0,x1,y0,y1,o:q.o,geheim:q.geheim};D.R[n]=R;lauf.push({x0:x0+22,x1:x1-22,y0:y0+16,y1:y1-10,o:q.o})}
@@ -76,7 +76,7 @@ const ART={
 
 // Zeichen setzen: speichern, Tore prüfen, Dinge benachrichtigen
 function dgZeichen(k,text){const D=DG;if(!D||D.an[k])return;D.an[k]=1;D.ver++;if(!D.fest)(S.dgs.an=S.dgs.an||[]).push(k);T.pflanze();let s=text||'';for(const d of D.dinge)d.zeichen&&d.zeichen(k);
- for(const t of D.tore)if(!t.auf&&t.braucht&&t.braucht.includes(k)){if(t.braucht.every(b=>D.an[b])){tuer(t);s=t.t;if(t.id=='boss'){S.vor=D.z+'_'+D.stufe;brunnenDa()}}else if(t.id=='boss'&&t.braucht.length>2){const n=t.braucht.filter(b=>D.an[b]).length;s=(s?s+' ':'')+n+' von '+t.braucht.length+'.'}}
+ for(const t of D.tore)if(!t.auf&&t.braucht&&t.braucht.includes(k)){if(t.braucht.every(b=>D.an[b])){tuer(t);s=t.t;if(t.id=='boss'&&D.z<6){S.vor=D.z+'_'+D.stufe;brunnenDa()}}else if(t.id=='boss'&&t.braucht.length>2){const n=t.braucht.filter(b=>D.an[b]).length;s=(s?s+' ':'')+n+' von '+t.braucht.length+'.'}}
  if(s)sag(s,4);sichern()}
 function tuer(t){t.auf=1;DG.ver++;O.deko.weg(t.d);fx.push({a:'tor',s:t.d.s,x:t.x,y:t.y+36,t:0,d:.8});T.lvl();wackel=.25}
 const geheimAuf=t=>{tuer(t);S.offen['geheim'+DG.z+'_'+DG.stufe+t.id]=1};
@@ -85,7 +85,7 @@ function dgFeuer(x,y){for(const t of DG.tore)if(t.dorn&&!t.auf&&hyp(t.x-x,t.y-y)
 // Was der Wurzelhieb außer Gegnern noch trifft
 function dgHiebe(nahe){const L=[];for(const d of DG.dinge)if(d.hieb)L.push(...d.hieb(nahe));for(const t of DG.tore)if(t.riss&&!t.auf&&(nahe(t.x,t.y-20)||hyp(H.x-t.x,H.y-t.y)<95&&H.dy>.3))L.push([t,()=>{wackel=.15;rausch(.2,.2,600);for(let i=0;i<9;i++)fx.push({a:'teil',x:t.x+rnd(-60,60),y:t.y,vx:rnd(-120,120),vy:rnd(-200,-40),t:0,d:.5,c:['#646b7c','#454a5a'][i%2]});if(--t.riss<=0){geheimAuf(t);sag(t.ranken?'Die Ranken reißen. Dahinter ist ein Gang, den es letztes Mal nicht gab.':'Die Wand bricht ein. Ein geheimer Raum!')}}]);return L}
 function dgSpawn(t,x,y,o){const st=DG.stufe;return G(t,x,y,{f:dgGF(),st:1+(st-1)*.45,...o})}
-function dgFuellen(){const D=DG,m=DU[D.z].mob,b=D.boss;dgSpawn(DU[D.z].boss,(b.x0+b.x1)/2,b.y0+(b.y1-b.y0)*.4,{raum:'boss'});if(D.fest)return;const zu={};for(const d of D.dinge)if((d.a=='raeumen'||d.a=='wellen'||d.a=='platten')&&D.an[d.z])zu[d.raum]=1;for(const[t,x,y,raum,o]of D.B.gegner){if(zu[raum])continue;dgSpawn(typeof t=='number'?m[t]:t,D.X(x),y,{raum,...o})}tiefenFuellen()}
+function dgFuellen(){const D=DG,m=DU[D.z].mob,b=D.boss;if(DU[D.z].boss)dgSpawn(DU[D.z].boss,(b.x0+b.x1)/2,b.y0+(b.y1-b.y0)*.4,{raum:'boss'});if(D.fest)return;const zu={};for(const d of D.dinge)if((d.a=='raeumen'||d.a=='wellen'||d.a=='platten')&&D.an[d.z])zu[d.raum]=1;for(const[t,x,y,raum,o]of D.B.gegner){if(zu[raum])continue;dgSpawn(typeof t=='number'?m[t]:t,D.X(x),y,{raum,...o})}tiefenFuellen()}
 function dgSchritt(dt){const D=DG,k=1+(D.stufe-1)*.2;for(const n in D.R)if(!D.gesehen[n]&&inRaum(D.R[n],H.x,H.y)){D.gesehen[n]=1;if(D.R[n].n&&n!='start'&&n!='boss')zahl(H.x,H.y-150,D.R[n].n,'#f3e6c4',1.1)}
  for(const w of D.wasser)w.h=lerp(w.h,D.an[w.weg]?0:D.an[w.halb]?.62:1,Math.min(1,dt*1.2));
  if(H.fackel>0){H.fackel-=dt;if(rnd()<.4)funke(H.x+rnd(-6,6),H.y-100,'#ffb050');if(H.egel)H.fackel=0;if(H.fackel<=0){H.fackel=0;rausch(.3,.08,3000);sag('Das Feuer ist erloschen. Hol dir neues an einer brennenden Schale.')}}
@@ -95,8 +95,9 @@ function dgSchritt(dt){const D=DG,k=1+(D.stufe-1)*.2;for(const n in D.R)if(!D.ge
 // Wer vor einer verschlossenen Tür steht, erfährt, was fehlt. Der Pfeil zeigt danach eine Weile dorthin.
 const torNein=t=>t.nein||(t.dorn?'Dichte Dornen. Feuer würde sie verbrennen, zum Beispiel eine geworfene Chili.':t.riss?(t.ranken?'Hier war eine Wand. Jemand hat sie mit Ranken geflickt. Schlag ein paar Mal zu!':'Die Wand hat Risse. Schlag ein paar Mal zu!'):'');
 function dgTueren(D,dt){for(const t of D.tore){if(t.auf){continue}const da=hyp(H.x-t.x,(H.y-t.y)*.8)<125;t.hz=Math.max(0,(t.hz||0)-dt);if(da&&!t.da&&!t.hz){t.hz=6;const s=torNein(t);if(s)sag(s,5.5);if(t.braucht){const z=D.B.ziele.find(k=>!D.an[k.z]&&t.braucht.includes(k.z))||D.B.ziele.find(k=>!D.an[k.z]);let q=z;if(t.id=='gruft'&&!D.an.schluessel)q=D.B.ziele.find(k=>k.z=='schluessel');if(q)D.weist={z:q.z,t:45}}}t.da=da}}
-const dgTipp=()=>{const z=DG.zielJetzt;return z&&z.tipp||(dgFertig()?'Achte auf die roten Flächen am Boden: Dort schlägt der Boss gleich zu.':'Folge dem gelben Pfeil.')};
-function raus(){const g=dgOrt();DG=null;H.fackel=0;wechsel('welt',g.dg[0],g.dg[1]+130)}
+const dgTipp=()=>{const z=DG.zielJetzt;return DG.z>5?(DG.B.tipp||z&&z.tipp||'Sieh dich in Ruhe um.'):z&&z.tipp||(dgFertig()?'Achte auf die roten Flächen am Boden: Dort schlägt der Boss gleich zu.':'Folge dem gelben Pfeil.')};
+// Lässt jemand die Pflanze eines besiegten Bosses stehen, läuft sie hinterher. So fehlt sie später niemandem
+function raus(){const g=dgOrt(),p=DG.sieg&&DG.z<4&&BOSSPFL[DG.z];DG=null;H.fackel=0;wechsel('welt',g.dg[0],g.dg[1]+130);if(p&&!S.kennt.includes(p))spaeter.push({t:1.2,f:()=>{if(S.kennt.includes(p))return;nimmPflanze(p);sag('Die Pflanze aus dem Dungeon ist dir nachgelaufen.',4)}})}
 const brunnenDa=()=>{const x=DG.X(DG.B.brunnen[0]),y=DG.B.brunnen[1],o=DG.o;o.D('brunnen',x,y);o.F(x,y-25,56,30);o.L(x,y-50,150,'blau');o.T(x,y+20,100,'Am Brunnen trinken',()=>{H.hp=hpMax();S.wasser=Math.max(S.wasser,3);T.nimm();sag('Du bist geheilt und deine Flasche ist gefüllt.')})};
 // Wer schon bis zum Boss gekommen ist, fängt nach einem Tod kurz davor an. Sonst bleiben gelöste Rätsel gelöst.
 function hinein(z,stufe){fluchN=(S.leb.fl.fluch||[]).slice();const B=dgPlan(z,stufe),vor=S.vor==z+'_'+stufe,sp=stufe%2==0,p=vor?B.vor:B.start;H.fackel=0;wechsel('d'+z,sp?B.w-p[0]:p[0],p[1]-(vor?0:50),stufe);sag(vor?'Der Weg zum Boss ist noch frei.':S.dgs.an.length?'Was du gelöst hast, bleibt gelöst. Weiter geht es!':(stufe>1?'Stufe '+stufe+': ':'')+B.intro,5)}
@@ -109,7 +110,7 @@ function dgWeg(x,y){const D=DG,w=Math.ceil(D.B.w/WZ),h=Math.ceil(D.B.h/WZ);if(!D
  const F=D.wf,P=[];let i=H.x/WZ|0,j=H.y/WZ|0;if(F[j*w+i]<0){let m=1e9,g=null;for(let b=-3;b<4;b++)for(let a=-3;a<4;a++){const v=F[(j+b)*w+i+a];if(v>=0&&hyp(a,b)<m){m=hyp(a,b);g=[i+a,j+b]}}if(!g)return null;[i,j]=g;P.push([i*WZ+20,j*WZ+20])}
  for(let s=0;s<9&&F[j*w+i]>0;s++){let b=F[j*w+i],g=null;for(const[a,c]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const v=F[(j+c)*w+i+a];if(v>=0&&v<b&&(!a||!c||F[j*w+i+a]>=0&&F[(j+c)*w+i]>=0)){b=v;g=[i+a,j+c]}}if(!g)break;[i,j]=g;P.push([i*WZ+20,j*WZ+20])}return P}
 // Nächstes Ziel im Dungeon. zx/zy ist das echte Ziel, x/y der nächste Wegpunkt.
-function dgZiel(){const D=DG,b=D.boss,mx=(b.x0+b.x1)/2,my=(b.y0+b.y1)/2;let q;if(D.sieg)q=D.z==5&&!S.leb.fl.eistor?{t:'Sieh dir das Tor im Eis an',x:D.X(1350),y:340}:{t:'Geschafft! Geh durch den Teleporter',x:mx,y:my+60};else if(D.tore.find(t=>t.id=='boss').auf)q={t:'Besiege den Boss: '+GT[DU[D.z].boss].n,x:mx,y:my};else{const z=(D.weist&&!D.an[D.weist.z]&&D.B.ziele.find(k=>k.z==D.weist.z))||D.B.ziele.find(k=>!D.an[k.z])||{t:'Such den Weg zum Boss',x:B0(D)[0],y:B0(D)[1]};q={t:z.t,x:D.X(z.x||0),y:z.y,z:z.z};if(D.zielJetzt!==z){D.zielJetzt=z;D.zielSeit=S.spiel;D.half=0}else if(!D.half&&z.tipp&&S.spiel-D.zielSeit>75){D.half=1;sag('Tipp: '+z.tipp,7)}
+function dgZiel(){const D=DG,b=D.boss,mx=(b.x0+b.x1)/2,my=(b.y0+b.y1)/2;let q;if(D.sieg)q=D.z==5&&!S.leb.fl.eistor?{t:'Sieh dir das Tor im Eis an',x:D.X(1350),y:340}:{t:'Geschafft! Geh durch den Teleporter',x:mx,y:my+60};else if(D.tore.find(t=>t.id=='boss').auf)q=D.z>5?{t:'Dort wächst etwas',x:mx,y:D.boss.y0+230}:{t:'Besiege den Boss: '+GT[DU[D.z].boss].n,x:mx,y:my};else{const z=(D.weist&&!D.an[D.weist.z]&&D.B.ziele.find(k=>k.z==D.weist.z))||D.B.ziele.find(k=>!D.an[k.z])||{t:'Such den Weg zum Boss',x:B0(D)[0],y:B0(D)[1]};q={t:z.t,x:D.X(z.x||0),y:z.y,z:z.z};if(D.zielJetzt!==z){D.zielJetzt=z;D.zielSeit=S.spiel;D.half=0}else if(!D.half&&z.tipp&&S.spiel-D.zielSeit>75){D.half=1;sag('Tipp: '+z.tipp,7)}
   if(z.feuer&&!(H.fackel>0)&&!hatEq('chili')){let m=1e9;for(const d of D.dinge)if(d.a=='schale'&&d.brennt){const e=hyp(d.x-H.x,d.y-H.y);if(e<m){m=e;q.x=d.x;q.y=d.y+50}}q.t='Hol dir Feuer an einer brennenden Schale';q.holen=1}else if(z.feuer&&H.fackel>0)q.t+=' ('+Math.ceil(H.fackel)+')';
   if(z.spiegel){const L=D.dinge.filter(d=>d.a=='spiegel'),s=L.find(d=>d.o!={m1:'b',m2:'a',m3:'a'}[d.id])||L[0];q.x=s.x;q.y=s.y+50;q.dreh=1}}
  q.zx=q.x;q.zy=q.y;const p=dgWeg(q.x,q.y);if(p&&p.length)[q.x,q.y]=p[p.length-1];q.pfad=p;return q}

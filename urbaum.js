@@ -3,7 +3,7 @@
 for(const[n,e]of Object.entries({i_schirm:'i_loewe',p_schirm:'lichtblume',i_holz:'i_kraut',herzholz:'tot1',herzwurzel:'ranken',herzwurzelheil:'ranken',schirmchen:'lichtblume',bettgross:'bank',bettklein:'bank',wurzelturm:'turm'}))if(!ATLAS[n])ATLAS[n]=ATLAS[e]||ATLAS.stein;
 
 PF.schirm={n:'Schirmflieger',cd:16,p:'Deine Rolle trägt dich ein Viertel weiter.',a:'Schirmchen heben dich 3 Sekunden über Fallen, Wasser und Gegner. Drück noch einmal für einen Sturzangriff.'};
-HEIMAT.schirm=4;let SCHWEB=0;const amUrbaum=()=>Z=='welt'?gebiet(H.x,H.y)==4:DG&&DG.z==4;
+HEIMAT.schirm=4;let SCHWEB=0;const amUrbaum=()=>Z=='welt'?gebiet(H.x,H.y)==4:DG&&dgZ()==4;
 Object.assign(STOFF,{holz:['Herzholz vom Urbaum','Holz',5]});
 Object.assign(AUSR,{herzrinde:{m:'holz',i:'i_holz',n:'Herzrinde',t:l=>l*3+' % mehr Leben'},herzkraft:{m:'holz',i:'i_samen',n:'Herzkraft',t:l=>l*3+' % mehr Schaden, am Urbaum '+l*5+' %'},lichtader:{m:'holz',i:'i_sonne',n:'Lichtader',t:l=>'Moder schadet dir '+l*15+' % weniger, und du heilst am Urbaum langsam'}});
 Object.assign(DINGE,{erstblatt:['Dein erstes Blatt','10 % mehr Leben'],turmring:['Ring der Wurzelwächter','6 % mehr Schaden']});

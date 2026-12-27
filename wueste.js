@@ -6,7 +6,7 @@ for(const[n,e]of Object.entries({i_baobab:'i_titan',p_baobab:'baum4',i_sternblum
 PF.baobab={n:'Affenbrotbaum',cd:20,p:'Dein dicker Stamm: 8 % weniger Schaden.',a:'Schluckt 5 Sekunden allen Schaden. Drück noch einmal, und alles kommt als Druckwelle heraus. Zu spät, und es trifft dich selbst.'};
 PF.sternblume={n:'Sternblume',cd:24,p:'Nachts und in Dungeons laden deine Pflanzen 20 % schneller auf.',a:'Sternschnuppen fallen auf die Gegner um dich herum.'};
 HEIMAT.baobab=HEIMAT.sternblume=3;let BAO=null;const STERNE=[];
-const inWueste=()=>Z=='welt'?gebiet(H.x,H.y)==3:DG&&DG.z==3;
+const inWueste=()=>Z=='welt'?gebiet(H.x,H.y)==3:DG&&dgZ()==3;
 Object.assign(STOFF,{glas:['Sonnenglas aus der Wüste','Glas',4]});
 Object.assign(AUSR,{brennglas:{m:'glas',i:'i_glas',n:'Brennglas',t:l=>l*3+' % mehr Schaden am Tag, in der Wüste '+l*6+' %'},glaskern:{m:'glas',i:'i_samen',n:'Glaskern',t:l=>'Deine Pflanzen laden '+l*3+' % schneller auf'},sandsohle:{m:'glas',i:'g_binde',n:'Sandsohlen',t:l=>'Treibsand zieht dich '+l*15+' % langsamer hinab, du läufst '+l*2+' % schneller'}});
 Object.assign(DINGE,{verband:['Verbandsstoff der Mumie','rettet dich alle 3 Minuten einmal vor dem Tod'],doppelkern:['Kern der Brüder','8 % mehr Schaden gegen starke Gegner'],sonnenuhr:['Kleine Sonnenuhr','6 % mehr Erfahrung']});

@@ -34,9 +34,9 @@ function schauen(){
  const p=pult();if(!p)return;const an=ton&&!document.hidden,spielt=typeof laeuft!='undefined'&&laeuft&&H&&S;
  zu(p.g.gain,an?EIN.laut:0,.05);
  if(!an||!EIN.musik){zu(p.m.gain,0,.15);if(!an)return}
- if(!spielt||offen=='start'||offen=='schau'||offen=='abspann'){spiele('titel');zu(p.m.gain,an?EIN.musik*.55:0,.3);zu(p.f.frequency,16000,.2);return}
+ if(!spielt||offen=='start'||offen=='schau'||offen=='abspann'||offen=='heilung'){spiele('titel');zu(p.m.gain,an?EIN.musik*.55:0,.3);zu(p.f.frequency,16000,.2);return}
  const tot=H.hp<=0;if(tot&&!totD){totD=1;klang('tot',.55);vib([80,60,160])}else if(!tot)totD=0;letztHp=H.hp;
- const dg=Z!='welt'&&DG?DG.z:-1,boss=dg>=0&&gegner.find(e=>e.d&&e.d.boss&&!ruhig(e));let n=0;for(const e of gegner)if(!ruhig(e)&&Math.abs(e.x-H.x)<560&&Math.abs(e.y-H.y)<420)n++;
+ const dg=Z!='welt'&&DG?dgZ():-1,boss=dg>=0&&gegner.find(e=>e.d&&e.d.boss&&!ruhig(e));let n=0;for(const e of gegner)if(!ruhig(e)&&Math.abs(e.x-H.x)<560&&Math.abs(e.y-H.y)<420)n++;
  const dorf=dg<0&&inDorf(H.x,H.y,60),nah=zeitJ()-kampfT<4;if(n)kampfT=zeitJ();
  ort=dg>=0?GEBIETE[dg]||'wald':dorf?'dorf':GEBIETE[gebiet(H.x,H.y)]||'wald';
  const stueck=boss?(dg==4&&/^(schatten|kern)$/.test(boss.t)?'ende':'boss'):dorf&&n?'wald':ort;

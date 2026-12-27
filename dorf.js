@@ -47,7 +47,7 @@ function leutGeh(n,x,y,v,dt){const dx=x-n.x,dy=y-n.y,d=hyp(dx,dy);if(d<9)return 
 const hatZeichen=n=>!nochNicht(n)&&!!(n.zeichen?n.zeichen():hatSzene(n.id));
 // Wer etwas zu erzählen hat, geht vor
 function leutNah(m){let b=null;for(const n of LEUTE){if(n.wenn&&!n.wenn()||!hatZeichen(n))continue;const d=hyp(n.x-H.x,n.y-H.y);if(d<Math.min(n.r+15,100)&&(!b||d<b.d_)){b=n;n.d_=d}}if(b)return{l:'Reden',d:b.d_,f:()=>ansprechen(b)};for(const n of LEUTE){if(n.wenn&&!n.wenn())continue;if(n.dabei&&!inDorf(H.x,H.y))continue;const d=hyp(n.x-H.x,n.y-H.y)+(n.dabei?18:0);if(d<(n.dabei?130:n.r)&&d<m){m=d;b=n}}return b&&{l:'Reden',d:m,f:()=>ansprechen(b)}}
-function ansprechen(n){nah=null;joyLos();if(nochNicht(n)){sag(WARTET[n.id]||'…',3);return}if(n.szene&&n.szene(n))return;const s=typeof bewohnerSzene=='function'&&bewohnerSzene(n.id);if(s)return;if(BEWOHNER[n.id])panel('leute',n.id)}
+function ansprechen(n){nah=null;joyLos();if(nochNicht(n)){sag(WARTET[n.id]||'…',3);return}if(n.szene&&n.szene(n))return;const s=typeof bewohnerSzene=='function'&&bewohnerSzene(n.id);if(s)return;if(geruecht(n.id))return;if(BEWOHNER[n.id])panel('leute',n.id)}
 function leutMalen(n){schatten(n.x,n.y,n.s=='eichel'||n.s=='froschkoenig'?14:21);const A=ANIM[n.s]?.laufen;if(A&&n.geht){animHol(n.s);if(AB[n.s]){const r=n.ry===undefined?(n.bl<0?'w':'o'):n.ry;szene(n.s,'laufen',A[r]?r:'s',((n.ph*1.3)%8+8)%8,n.x,n.y);return}}figur(n.s,n.x,n.y,{geh:n.geht,ph:n.ph,flip:n.bl<0,k:n.k,hoch:TANZ>0&&!n.geht?Math.abs(Math.sin(zeit*5.8+n.x))*9:n.id=='eichel'&&!n.geht?Math.abs(Math.sin(zeit*3))*3:0});if(hatZeichen(n))bild('i_ausruf',n.x,n.y-ATLAS[n.s][3]*ATLAS[n.s][6]-12+Math.sin(zeit*4)*4,1.1)}
 
 /* ---------- Fenster: Bewohner und Freundschaft ---------- */

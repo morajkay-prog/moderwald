@@ -82,7 +82,7 @@ function fadenAufraeumen(){const f=S.auf.folge;if(typeof f=='string'&&f.startsWi
 
 /* ---------- Dünger aus den späteren Welten ---------- */
 const SDN=['','Dschungelhumus','Moorschlamm','Sonnenasche','Herzerde'],SDI=['','i_smaragd','i_salz','i_glas','i_holz'],SDWO=['','im Dschungel','im Nebelmoor','in der Dornenwüste','am Urbaum'];
-const hierZ=()=>DG?Math.min(3,DG.z):Math.max(0,gebiet(H.x,H.y));
+const hierZ=()=>DG?Math.min(3,dgZ()):Math.max(0,gebiet(H.x,H.y));
 function sdDrop(x,y,n,z=hierZ()){if(z<1||z>4||n<1)return;drop('sd',x,y,n);drops[drops.length-1].z=z}
 function sdNimm(z,n){S.sd[z]+=n;T.nimm();zahl(H.x,H.y-118,'+'+n+' '+SDN[z],'#a8f0c0');const F=S.leb.fl;if(!((F.sdk=F.sdk||[]).includes(z))){F.sdk.push(z);sag(SDN[z]+'! Damit werden deine Pflanzen im Beet noch größer.',4)}}
 function wachsWas(p){const s=S.stufe[p]||1,w=WACHS[s];if(!w)return null;return{d:Math.max(1,Math.round(w.d*wachsK())),z:w.z||0,n:w.n||0,neu:s+1}}
