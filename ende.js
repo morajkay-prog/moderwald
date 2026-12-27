@@ -11,7 +11,7 @@ const imEnde=()=>DG&&DG.z==4&&!S.leb.fl.ende;
 
 /* ---------- Wer am selben Boss mehrmals fällt, hat es danach etwas leichter (nicht auf „Schwer“) ---------- */
 function bossTod(){const e=DG&&gegner.find(e=>e.d.boss&&!e.zwischen&&e.z!='ruhe'&&e.z!='heim');if(!e)return;const q=S.leb.fl.bossN;S.leb.fl.bossN=[DG.z,q&&q[0]==DG.z?q[1]+1:1]}
-function bossMild(e){const q=S.leb.fl.bossN;if(e.mild||!q||!DG||q[0]!=DG.z||S.schwer==2||e.zwischen)return;const n=Math.min(5,q[1]),k=1-.08*n;e.mild=1;e.mx=Math.round(e.mx*k);e.hp=e.mx;e.dmg*=k;if(n==1)sag('Beim zweiten Versuch kennst du ihn schon besser. Er wirkt etwas schwächer.',4)}
+function bossMild(e){const q=S.leb.fl.bossN;if(e.mild||!q||!DG||q[0]!=DG.z||S.schwer==2&&q[1]<4||e.zwischen)return;const n=Math.min(5,q[1]-(S.schwer==2?3:0)),k=1-.08*n;e.mild=1;e.mx=Math.round(e.mx*k);e.hp=e.mx;e.dmg*=k;if(n==1)sag(''+(S.schwer==2?'Langsam':'Beim zweiten Versuch')+' kennst du ihn schon besser. Er wirkt etwas schwächer.',4)}
 // Tipp auf dem Bild nach dem Tod: Was würde jetzt helfen?
 const schmiedSoll=()=>[0,2,4,7,9][Math.min(S.gebiet,5)-1],totTipp=()=>{const s=S.schmied;return S.pkt>2?'Du hast noch '+S.pkt+' freie Punkte für deinen Fähigkeitenbaum.':s.ruestung<schmiedSoll()||s.kralle<schmiedSoll()?'Der Käferschmied im Dorf kann deine Rinde und deine Krallen verbessern. In diesem Gebiet lohnt sich etwa Stufe '+schmiedSoll()+'.':S.wasser<2?'Kauf Mondwasser beim Pilzhändler, bevor du losziehst.':'Weich aus, wenn der Boden rot wird, und schlag danach zu.'};
 

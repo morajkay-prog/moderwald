@@ -206,3 +206,27 @@ textarea.code{width:min(520px,100%);height:96px;font:15px monospace;background:#
 body{-webkit-touch-callout:none}
 .zettel .stat{color:#2f6a1c}
 #quest{max-width:44%;pointer-events:none;background:#f0e6c0f2;color:#22300f;outline-color:#6aa030}.eng #quest{left:50%;right:auto;transform:translateX(-50%);max-width:60%;top:62px}
+
+/* Beute, Kraftwahl, kleine Karte und Hinweise */
+#mini{position:absolute;right:12px;top:58px;width:88px;height:88px;border-radius:50%;border:3px solid #6c4822;box-shadow:0 0 0 2px #120e14;background:#120e14;pointer-events:auto;opacity:.92}
+#mapb{display:none}
+#funde{position:absolute;left:12px;top:78px;display:flex;flex-direction:column;gap:3px;align-items:flex-start;pointer-events:none}
+.fundz{display:flex;align-items:center;gap:5px;font-size:18px;line-height:1;text-shadow:1px 1px 0 #120e14,-1px 1px 0 #120e14,1px -1px 0 #120e14,-1px -1px 0 #120e14;animation:fundan .18s ease-out}
+@keyframes fundan{from{transform:translateX(-14px);opacity:0}}
+#gross{position:absolute;left:50%;top:37%;transform:translate(-50%,-50%);text-align:center;opacity:0;pointer-events:none;width:max-content;max-width:70%}
+#gross b{display:block;font-size:52px;line-height:1;color:#ffe070;text-shadow:3px 3px 0 #120e14,-2px -2px 0 #120e14,2px -2px 0 #120e14,-2px 2px 0 #120e14}#gross span{display:block;font-size:21px;margin-top:4px;text-shadow:2px 2px 0 #120e14,-1px -1px 0 #120e14,1px -1px 0 #120e14,-1px 1px 0 #120e14}
+#gross.an{animation:grossan 3.3s ease-out both}@keyframes grossan{0%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}8%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.fundz{animation:none}@keyframes grossan{0%,85%{opacity:1}100%{opacity:0}}}
+.amgit{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}.amk{position:relative;width:54px;height:54px;min-height:0;padding:0;display:grid;place-items:center;border-radius:10px;background:#1a1520;outline:3px solid var(--f);outline-offset:-3px}.amk.wahl{background:#4a3d3a;box-shadow:0 0 0 3px #fff4d0}.amk i{position:absolute;right:3px;bottom:0;font-style:normal;font-size:18px;color:#c8f060;text-shadow:1px 1px 0 #000}
+.aminfo{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;background:#1a1520;border:1px solid #4a3d3a;padding:10px 12px}.aminfo b{font-size:25px;line-height:1}.aminfo small{display:block;color:#d0c19c;font-size:17px}
+.kraefte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}.kraftk{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border-radius:12px;background:linear-gradient(#2f4a26,#1b2a18);outline:3px solid #82ae4c;outline-offset:-3px;text-align:center;min-height:170px}.kraftk b{font-size:23px;line-height:1.05;color:#ffe8a8}.kraftk small{font-size:17px;line-height:1.2;color:#f3e6c4}
+#box.start.kraftw{width:min(720px,100%)}.niedrig .kraftk{min-height:140px;padding:10px 8px}
+
+/* Meldungen lassen Leben, Bernstein und Boss frei */
+#toast{top:max(66px,var(--qh,66px));max-width:45%}
+#boss:not([hidden])~#toast{left:12px;top:88px;transform:none;max-width:25%;text-align:left;font-size:18px;padding:7px 14px}
+#boss:not([hidden])~#funde{display:none}
+#tut:not([hidden])~#toast{top:170px}
+/* Tippfläche der Knoten im Baum größer als das Bild */
+.knot::before{content:"";position:absolute;inset:-10px;border-radius:inherit}
+.kzeile{display:flex!important;align-items:center;gap:8px}

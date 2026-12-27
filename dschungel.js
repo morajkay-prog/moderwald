@@ -17,7 +17,7 @@ function neuePflanze(p){const m=pm(p);
  return true}
 function wachsFest(e,t){e.starr=Math.max(e.starr,t);e.efeu=t;if(e.z=='wind'){e.z='jagd';warnWeg(e)}for(let i=0;i<6;i++)fx.push({a:'teil',x:e.x+rnd(-14,14),y:e.y-rnd(30),vx:rnd(-60,60),vy:rnd(-130,-30),t:0,d:.5,c:['#4f8a3c','#78b850','#2f5a24'][i%3]})}
 // Zusatzwirkung eines eigenen Hiebs
-function hiebPlus(e,s,k){if(H.trugT>0){H.trugT=0;s*=2;zahl(e.x,e.y-100,'Aus dem Hinterhalt','#ffb0e0',.9)}if(hatEq('nachtkerze')&&k==2&&dunkel()){s*=1.6;fx.push({a:'bumm',x:e.x,y:e.y,t:0,d:.25,k:.4})}if(hatEq('efeu')&&(e.efn=(e.efn||0)+1)%5==0)wachsFest(e,e.d.boss?.7:2);return s}
+function hiebPlus(e,s,k){if(H.trugT>0){H.trugT=0;s*=2;zahl(e.x,e.y-100,'Aus dem Hinterhalt','#ffb0e0',.9)}if(hatEq('nachtkerze')&&k>=2&&dunkel()){s*=1.6;fx.push({a:'bumm',x:e.x,y:e.y,t:0,d:.25,k:.4})}if(hatEq('efeu')&&(e.efn=(e.efn||0)+1)%5==0)wachsFest(e,e.d.boss?.7:2);return amuHieb(e,s,k)}
 function trugSchritt(dt){H.trugT=Math.max(0,(H.trugT||0)-dt);if(H.rolle>0&&hatEq('orchidee'))H.trugT=2;if(!TRUG)return;TRUG.t-=dt;if(TRUG.t>0&&TRUG.hp>0)return;const q=TRUG;TRUG=null;fx.push({a:'ring',x:q.x,y:q.y-30,t:0,d:.6,c:'#ffb0e0'},{a:'bumm',x:q.x,y:q.y,t:0,d:.4,gift:1});rausch(.3,.15,900);for(let i=0;i<24;i++)funke(q.x+rnd(-120,120),q.y-rnd(90),'#ffd0f0');for(const e of gegner.slice())if(hyp(e.x-q.x,e.y-q.y)-e.r<190){treffe(e,34*q.m,q.x,q.y);e.starr=Math.max(e.starr,e.d.boss?.8:2.4)}}
 /* Solange das falsche Du steht, zielen Gegner darauf: Für ihren Schritt steht der Held an dessen Stelle */
 let trugZiel=false;

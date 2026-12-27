@@ -54,12 +54,12 @@ function baumFenster(b){if(S.baumNeu){b.append(el('p','stat',S.baumNeu+' Punkte 
  const q=BAUMK[baumW],p=B(baumW),nein=baumNein(baumW);d.append(el('p','frei','Freie Punkte: '+S.pkt),el('h2','',q.n+(q.max>1&&!q.ab?' '+p+'/'+q.max:'')));if(p)d.append(el('p','stat','Jetzt: '+q.t(p)));if(p<q.max)d.append(el('p','',(p?'Danach: ':'')+q.t(p+1)));if(nein)d.append(el('p','nein',nein));
  d.append(knopf(p&&q.max>1?'Verstärken':'Freischalten',()=>{if(baumNein(baumW))return;const alt=hpMax();S.pkt--;S.baum[baumW]=B(baumW)+1;S.baumNeu=0;H.hp+=Math.max(0,hpMax()-alt);T.lvl();sichern();panel('staerken')},!!nein));
  if(baumSumme()){const n=umKosten(),k=knopf('Alles neu verteilen ('+n+' Bernstein)',()=>{if(k._ja){S.bern-=n;S.pkt+=baumSumme();S.baum={};H.hp=Math.min(H.hp,hpMax());T.pflanze();sichern();return panel('staerken')}k._ja=1;k.textContent='Wirklich? Noch einmal tippen'},S.bern<n);k.classList.add('leise');d.append(k)}
- w.append(rr,d);b.append(w)}
+ w.append(rr,d);b.append(w);kraftListe(b)}
 
 /* ---------- Wirkungen, die mehr als eine Zahl ändern ---------- */
 function baumSchritt(dt){H.ruheT=(H.ruheT||0)+dt;H.harz=Math.max(0,(H.harz||0)-dt);H.staubT=Math.max(0,(H.staubT||0)-dt);if(B('ri2')&&H.ruheT>5&&H.hp>0)heil(hpMax()*.008*B('ri2')*dt);if(H.hp>0&&hatB('bad'))heil(hpMax()*.006*dt);
  if(H.rolle>0&&B('wu6')){H.rollT=H.rollT||new Set;for(const e of gegner.slice())if(!H.rollT.has(e)&&hyp(e.x-H.x,e.y-H.y)<34+e.r){H.rollT.add(e);treffe(e,hieb()*.5*B('wu6'),H.x,H.y)}}else if(H.rollT)H.rollT=null}
-const pflanzeWirkt=p=>{H.staubT=6;if(B('kr5'))heil(hpMax()*.1);if(B('kr4')&&(H.blN=(H.blN||0)+1)%4==0){H.cd[p]=.5;zahl(H.x,H.y-120,'Doppelblüte','#ffb0e0')}};
+const pflanzeWirkt=p=>{H.staubT=6;amuPflanze();if(B('kr5'))heil(hpMax()*.1);if(B('kr4')&&(H.blN=(H.blN||0)+1)%4==0){H.cd[p]=.5;zahl(H.x,H.y-120,'Doppelblüte','#ffb0e0')}};
 function nachbeben(){const r=165;wackel=Math.max(wackel,.22);fx.push({a:'ring',x:H.x,y:H.y-10,t:0,d:.4,c:'#d8b060'},{a:'krater',x:H.x,y:H.y,t:0,d:.5,g:2});for(const e of gegner.slice())if(hyp(e.x-H.x,(e.y-H.y)*1.2)-e.r<r)treffe(e,hieb()*.7,H.x,H.y);froschHieb(H.x,H.y,r)}
 
 /* ---------- Schwierigkeit ----------
