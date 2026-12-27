@@ -136,7 +136,7 @@ button:disabled{opacity:1;background:#353a36;color:#a0a598;text-shadow:none}
 /* Das Spiel dreht sich im Hochformat selbst. Darum zählt hier die Größe der Bühne (mass() in malen.js), nicht die des Bildschirms. */
 .baum{grid-template-columns:calc(480px*var(--bs,1)) minmax(0,1fr)}.brettr{width:calc(480px*var(--bs,1));height:calc(440px*var(--bs,1));overflow:visible}.brettb{transform:scale(var(--bs,1));transform-origin:0 0}
 .gedreht #box{touch-action:pan-x}
-.schmal .tabs{flex-wrap:nowrap;gap:5px}.schmal .tabs .tab{padding:4px 9px;font-size:17px}.schmal .tabs .tab:not(.an) .tn{display:none}
+.tabs{flex-wrap:nowrap;gap:5px}.tabs .tab{padding:4px 9px;font-size:17px}.tabs .tab:not(.an) .tn{display:none}
 .niedrig .infob h2{font-size:22px;margin:2px 0}.niedrig .infob p{margin:3px 0}
 /* Dorf */
 .zwi{font-size:23px;margin:12px 0 4px;color:#ffe8a8}

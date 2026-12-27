@@ -15,7 +15,7 @@ const AMU={
  zorn:{n:'Zornknolle',i:'knolle',v:[.25,.38,.6],t:v=>'Hast du weniger als 40 % Leben, machst du '+pz(v)+' mehr Schaden.'},
  elster:{n:'Elsterauge',i:'i_bernstein',v:[.3,.5,.9],t:v=>'Du sammelst '+pz(v)+' mehr Bernstein und ziehst Beute von weit her an.'},
  krone:{n:'Blütenkrone',i:'riesenblume',v:[.25,.4,.6],t:v=>'Nach einer Pflanzenkraft nimmst du 5 Sekunden lang '+pz(v)+' weniger Schaden.'},
- reif:{n:'Reifperle',i:'eiskristall1',v:[8,6,4],t:v=>'Jeder '+v+'. Treffer lässt den Gegner für 1,5 Sekunden erstarren.'}};
+ reif:{n:'Reifperle',i:'eiskristall1',v:[8,6,4],t:v=>'Jeder '+v+'. Treffer lässt den Gegner für 1,5 Sekunden erstarren. Danach ist er 4 Sekunden davor sicher, Bosse 8.'}};
 if(!ATLAS.baumscheibe)AMU.kerbe.i='i_holz';if(!ATLAS.eiskristall1)AMU.reif.i='g_irrlichtfunke';
 const amBild=k=>ATLAS['am_'+k]&&IMG.beute?'am_'+k:AMU[k].i;
 // Was getragen wird, einmal gerechnet und gemerkt
@@ -64,7 +64,7 @@ function wurzelWelle(){const a=H.ha,l=330;for(let i=1;i<6;i++)flaechen.push({sta
 function amuTreff(e,s,kr,still){if(still||amuAn_||e.t=='puppe'&&!e.ev)return;amuAn_=1;try{const o=(r,f,n=99)=>{for(const q of gegner.slice().sort((a,b)=>hyp(a.x-e.x,a.y-e.y)-hyp(b.x-e.x,b.y-e.y)))if(q!=e&&q.hp>0&&n>0&&hyp(q.x-e.x,q.y-e.y)-q.r<r){n--;f(q)}};
  if(kr&&amu('glut')&&!(H.glutT>0)){H.glutT=.25;fx.push({a:'bumm',x:e.x,y:e.y,t:0,d:.3,k:.6});o(115,q=>treffe(q,hieb()*amu('glut'),e.x,e.y))}
  if(amu('irrlicht')&&(H.irrN=(H.irrN||0)+1)%4==0){let v=e;o(330,q=>{fx.push({a:'blitz',x:v.x,y:v.y-34,X:q.x,Y:q.y-34,t:0,d:.28});v=q;treffe(q,hieb()*.7,e.x,e.y)},amu('irrlicht'));if(v!=e)piep(1100,.16,'sine',.06,500)}
- if(amu('reif')&&(H.reifN=(H.reifN||0)+1)%amu('reif')==0&&e.hp>0){e.starr=Math.max(e.starr||0,e.d.boss?.5:1.5);for(let i=0;i<8;i++)funke(e.x+rnd(-20,20),e.y-rnd(60),'#c8f0ff');zahl(e.x,e.y-100,'Erstarrt','#c8f0ff',.8)}}finally{amuAn_=0}}
+ if(amu('reif')&&(H.reifN=(H.reifN||0)+1)>=amu('reif')&&e.hp>0&&!(e.reifT>zeit)){H.reifN=0;e.reifT=zeit+(e.d.boss?8.5:5.5);e.starr=Math.max(e.starr||0,e.d.boss?.5:1.5);for(let i=0;i<8;i++)funke(e.x+rnd(-20,20),e.y-rnd(60),'#c8f0ff');zahl(e.x,e.y-100,'Erstarrt','#c8f0ff',.8)}}finally{amuAn_=0}}
 function amuTot(e){if(e.t=='puppe'||e.ruf&&!e.d.boss)return;if(amu('eichel')&&H.hp>0)heil(hpMax()*amu('eichel'));if(K('rausch')){H.rauschN=Math.min(5,H.rauschT>0?H.rauschN+1:1);H.rauschT=7}
  if(DG&&DG.z>5)return;if(e.d.boss)amuDrop(e.x,e.y+20,1,S.dst[DG?DG.z:0]?0:1,1);else if(e.zwischen)amuDrop(e.x,e.y,.6,0,.4);else if(e.mini)amuDrop(e.x,e.y,.65,0,.4);else if(e.t=='mimik')amuDrop(e.x,e.y,.45,0,.3);else if(e.gr==1.25)amuDrop(e.x,e.y,.22);else if(!e.d.schwach)amuDrop(e.x,e.y,.012);if(amu('elster')&&!e.ev&&rnd()<amu('elster'))drop('bern',e.x,e.y,Math.max(1,Math.round(1.6*Math.sqrt((e.f||GF[0]).x))))}
 function amuRolle(){if(K('bombe'))schuss.push({s:'i_sandb',x:H.x,y:H.y,x0:H.x,y0:H.y,x1:H.x,y1:H.y,t:0,bogen:.7,art:'samen',m:1});if(amu('feder')){H.federT=2.3;H.federS=2.8}H.spurN=0}
