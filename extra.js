@@ -10,7 +10,7 @@ const lebL=k=>S.leb[k]||(S.leb[k]=[]),eriPlus=(n,x,y)=>{S.leb.eri=(S.leb.eri||0)
 const XORTE=(()=>{const L=[];for(let z=0;z<5;z++){const r=zufall(4100+z),alle=[...dschOrte(),...moorOrte(),...wuestenOrte(),...urbaumOrte()].map(p=>[p.x,p.y]),such=ortSuche(z,alle),mi=[[3000,4500],[6000,1500],[9200,4500],[6000,7600],[6000,4500]][z],w=z==4?[1900,1500]:z%2?[5600,2400]:[4600,4200],q={bild:[],geist:[],fr:[]},eins=d=>such(wx(mi[0]+(r()-.5)*w[0]),wy(mi[1]+(r()-.5)*w[1]),d);
  for(let i=0;i<4;i++)q.bild.push(eins(70));q.lied=eins(80);if(z==2)q.eis=such(wx(10700),wy(2000),230);if(z<4){q.geist=[eins(80),eins(80)];q.markt=eins(170)}q.fr.n=20;gefahrOrte(z,r,alle,[q.fr]);L.push(q)}return L})();
 const extraOrte=()=>XORTE.flatMap(q=>[...[q.markt,q.eis,q.eis&&[q.eis[0]-190,q.eis[1]+90],q.eis&&[q.eis[0]+190,q.eis[1]+90]].filter(Boolean).map(p=>({x:p[0],y:p[1],t:'dg'})),...[...q.bild,...q.geist,q.lied,...q.fr].filter(Boolean).map(p=>({x:p[0],y:p[1],t:'dk'}))]);
-const TEICH=[840,4560];
+const TEICH=[655,4722];
 function extraWelt(o){HEUL=null;VOEGEL.length=0;
  XORTE.forEach((q,z)=>{q.bild.forEach((p,i)=>{if(!p)return;const id=z*4+i,da=()=>!lebL('bild').includes(id);o.D('bildscherbe',p[0],p[1],{klein:1,wenn:da});o.L(p[0],p[1]-14,90,'gold',.8).wenn=da;o.T(p[0],p[1],78,'Bildscherbe aufheben',()=>bildNehmen(id),{sym:'hand',wenn:da})});
   if(q.lied){const[x,y]=q.lied,da=()=>!lebL('lied').includes(z);for(const[a,b,k]of[[0,0,1],[-34,10,0],[30,14,0]])o.D('klangpilz',x+a,y+b,{klein:1});o.L(x,y-20,150,'tuerkis').wenn=da;o.T(x,y+8,85,'Zuhören',()=>{nah=null;liedSpielen(z);rede([['','Die Pilze klingen. Es ist kein Wind, der sie bewegt.'],['','Du kennst die Melodie nicht. Aber deine Wurzeln wippen mit.']],{ende:()=>liedLernen(z)})},{sym:'reden',wenn:da})}
@@ -72,7 +72,7 @@ function heulSchritt(dt){const F=S.leb.fl;if(HEUL&&HEUL.e){const e=HEUL.e;if(e.h
 
 /* ---------- Gewitter ---------- */
 let blitzT=6,regenT=40;const METALL=/stumpf|steinw|schakal|panzer|golem|bruder/;
-function wetterSchritt(dt){const v=regen(),z=gebiet(H.x,H.y);if(v<.5||z>2)return;if((regenT-=dt)<0){regenT=45;if(S.wasser<wasserMax()){S.wasser++;zahl(H.x,H.y-110,'Regenwasser','#a0e0f0')}}for(const p in S.wachs)S.wachs[p]-=dt*600;
+function wetterSchritt(dt){const v=regen(),z=gebiet(H.x,H.y);if(v<.5||z>2)return;if((regenT-=dt)<0){regenT=45;if(S.wasser<wasserMax()){S.wasser++;zahl(H.x,H.y-110,'Regenwasser','#a0e0f0')}}
  if(v<.9||offen||(blitzT-=dt)>0)return;blitzT=rnd(6,12);if(inDorf(H.x,H.y,60))return;const m=gegner.filter(e=>METALL.test(e.t)&&e.z!='tief'&&hyp(e.x-H.x,e.y-H.y)<520),e=m.length&&rnd()<.75?m[rnd(m.length)|0]:null,a=rnd(TAU),x=e?e.x:H.x+Math.cos(a)*rnd(60,300),y=e?e.y:H.y+Math.sin(a)*rnd(50,220);
  flaechen.push({x,y,r:80,t:0,wind:1.2,dmg:15*GF[Math.max(0,z)].d,e:null,gross:1});if(!S.leb.fl.blitz){S.leb.fl.blitz=1;sag('Gewitter! Blitze suchen sich Metall und Stein. Lock gepanzerte Gegner hinein.',5)}spaeter.push({t:1.2,f:()=>{if(Z!='welt')return;fx.push({a:'blitz',x,y,t:0,d:.3},{a:'krater',x,y,t:0,d:.5});rausch(.9,.2,260);for(const o of gegner.slice())if(o.z!='tief'&&hyp(o.x-x,(o.y-y)*1.3)<92+o.r){treffe(o,(METALL.test(o.t)?o.mx*.3:o.mx*.14)*(o.mini?.4:1),x,y,1);o.starr=Math.max(o.starr||0,1.2)}}})}
 

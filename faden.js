@@ -22,7 +22,7 @@ function sperreFenster(z,b,kopf,P){const t=torSperre(z);if(!t)return false;kopf(
 
 const GRUND=['Der Bischof ruft jede Nacht die Toten','Die Königin singt noch','Der Krötenkönig hält den Nebel fest','Unter dem Sand liegt das letzte Licht'],FUER=['ihn','sie','ihn','das Grab'],KURZ_=['den Bischof','die Königin','den Krötenkönig','das Wüstengrab'];
 function hauptZiel(){const z=Math.min(S.gebiet,5)-1,q=GEB[z];
- if(!S.kennt.length&&S.lv<4){const p=POI.find(p=>p.p=='kaktus');return{t:'Finde deine erste Pflanze',k:'Die erste Pflanze finden',x:p.x,y:p.y}}
+ if(!z&&kettenAktiv())return kettenZiel();
  if(S.dst[4]&&!S.leb.fl.ende)return{t:'Dein Bruder ist noch nicht frei. Geh zurück in den Urbaum',k:'Zurück in den Urbaum',x:GEB[4].dg[0],y:GEB[4].dg[1]};
  {const e=eisZiel();if(e)return{...e,k:'Das Tor im Eis'}}
  if(S.dst[4])return{t:'Das Licht ist zurück. Erkunde weiter oder wage höhere Stufen',k:''};
@@ -36,7 +36,7 @@ function hauptKlein(q){const z=S.gebiet-1;if(pflichtJetzt(z)&&S.auf.folge=='g:'+
 
 /* ---------- Neue Geschichten fragen erst nach ---------- */
 const FRAGEN=[],DRANG={ei:1,eskorte:1,belag:2,dieb:4};
-function neuVerfolgen(id,st,still,neu_){if(still||DRANG[id]==st){S.auf.folge='g:'+id;if(neu_&&!still)sag('Neue Geschichte: '+GESCH[id].n,4);return}
+function neuVerfolgen(id,st,still,neu_){if(istPflicht(id)&&istKette(id)){S.auf.folge=0;return}if(!sichtbar(id)||leise(id)){if(neu_&&nebenFrei())sag('Neue Geschichte: '+GESCH[id].n+'. Du findest sie im Menü unter „Aufträge“.',4);return}if(still||DRANG[id]==st){S.auf.folge='g:'+id;if(neu_&&!still)sag('Neue Geschichte: '+GESCH[id].n,4);return}
  if(!neu_)return;const p=PFLICHT[S.gebiet-1];if(p&&p.id==id&&pflichtOffen(S.gebiet-1)){sag('Neue Geschichte: '+GESCH[id].n,4);return}FRAGEN.push(id)}
 const ruhigHier=()=>H.hp>0&&!H.reit&&!MUM.los&&!gegner.some(e=>e.z!='ruhe'&&e.z!='heim'&&hyp(e.x-H.x,e.y-H.y)<700);
 let frageW=0;function frageSchritt(dt){if(!FRAGEN.length)return;if(offen||danach.length||!ruhigHier()){frageW=.7;return}if((frageW-=dt)>0)return;const id=FRAGEN.shift(),st=Q(id);if(!st||st==99||S.auf.folge=='g:'+id)return;
@@ -45,7 +45,7 @@ let frageW=0;function frageSchritt(dt){if(!FRAGEN.length)return;if(offen||danach
 /* ---------- Träume ---------- */
 GESCH.traum={n:'Etwas wartet im Schlaf',geb:'Dorf',t:{1:'Schlaf im Baumhaus. Du bist müde'},z:{1:()=>[760,4400]},tipp:'Dein Baumhaus steht im Westen des Dorfs. Geh hinein und schlaf bis zum Morgen.'};
 function traumSchritt(){const F=S.leb.fl;if(Q('traum')==1&&!traumDa()){S.leb.q.traum=0;if(S.auf.folge=='g:traum')S.auf.folge=F.folgeVor||0;F.folgeVor=0;zielQ=null;sichern();return}
- if(offen||!traumDa()||F.muede>S.leb.traum||!inDorf(H.x,H.y)||S.leb.fest==1||S.leb.fest==2&&S.leb.festBis-S.spiel>660||BEL||FRAGEN.length||Q('kind')==1||Q('kind')==2)return;
+ if(offen||kettenAktiv()||!traumDa()||F.muede>S.leb.traum||!inDorf(H.x,H.y)||S.leb.fest==1||S.leb.fest==2&&S.leb.festBis-S.spiel>660||BEL||FRAGEN.length||Q('kind')==1||Q('kind')==2)return;
  F.muede=S.leb.traum+1;rede([['eichel',['Du siehst müde aus. Bäume sehen sonst nie müde aus.','Deine Augen gehen schon wieder von allein zu.','Du hast im Stehen geschlafen. Ich habe dich angestupst. Zweimal.','Opa sagt, wer so gähnt, auf den wartet jemand.'][S.leb.traum]||'Du siehst müde aus.'],['eichel','Geh schlafen. Dein Baumhaus ist warm. Ich passe so lange auf.']],{ende:()=>{F.folgeVor=S.auf.folge;S.leb.q.traum=1;S.auf.folge='g:traum';zielQ=null;sichern()}})}
 
 /* ---------- Fragezeichen auf der Karte ---------- */
@@ -55,5 +55,5 @@ let raetselT=0;function raetselSchritt(dt){if((raetselT-=dt)>0||offen)return;rae
 
 GESCH.haus={n:'Die vier verlassenen Häuser',geb:'Flüsterwald',t:{1:()=>'Finde die verlassenen Häuser im Flüsterwald ('+(S.leb.fl.haus||[]).length+' von 4)'},z:{1:()=>naechstes(LORT.haus.filter((p,i)=>!(S.leb.fl.haus||[]).includes(i)))},tipp:'In allen vier Häusern ist in derselben Nacht etwas geschehen.'};
 // Alte Spielstände auf den neuen Stand bringen
-function fadenLaden(){const F=S.leb.fl;FRAGEN.length=0;if(S.leb.q.ei==4)S.leb.q.ei=3;if(S.leb.q.belag==2)S.leb.q.belag=1;const n=(F.haus||[]).length;if(n&&!Q('haus'))S.leb.q.haus=n>3?99:1;if((F.lied||[]).length>2&&Q('lied')<2)S.leb.q.lied=2}
-function fadenSchritt(dt){if(Z!='welt'||!laeuft)return;traumSchritt();frageSchritt(dt);raetselSchritt(dt)}
+function fadenLaden(){const F=S.leb.fl;FRAGEN.length=0;if(S.leb.q.ei==4)S.leb.q.ei=3;if(S.leb.q.belag==2)S.leb.q.belag=1;const n=(F.haus||[]).length;if(n&&!Q('haus'))S.leb.q.haus=n>3?99:1;if((F.lied||[]).length>2&&Q('lied')<2)S.leb.q.lied=2;if(!Array.isArray(S.sd))S.sd=[0,0,0,0,0];for(const p in S.wachs)S.wachs[p]=0;wachsen();if(F.kn===undefined)F.kn=F.ks=S.intro&&S.spiel>30?kettenNr():0;fadenAufraeumen()}
+function fadenSchritt(dt){if(Z!='welt'||!laeuft)return;kettenSchritt();traumSchritt();frageSchritt(dt);raetselSchritt(dt)}

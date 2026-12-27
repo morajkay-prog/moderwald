@@ -1,7 +1,7 @@
 'use strict';
 /* ---------- Werte zum Drehen ---------- */
-const PLATZ2=10,PLATZ3=40,MAXLV=60;
-const STUFEN=['Keim','Trieb','Blüte','Riesenpflanze','Urpflanze'],WACHS=[null,{d:6,t:10},{d:18,t:300},{d:45,t:3600},{d:110,t:18000}],SM=[0,1,1.5,2.1,2.9,4];
+const PLATZ2=10,PLATZ3=25,MAXLV=60;
+const STUFEN=['Keim','Trieb','Blüte','Riesenpflanze','Urpflanze','Weltenpflanze'],WACHS=[null,{d:6},{d:18,z:1,n:6},{d:45,z:2,n:9},{d:110,z:3,n:12},{d:160,z:4,n:15}],SM=[0,1,1.5,2.1,2.9,4,4.8];
 const PF={
  chili:{n:'Chili',cd:60,p:'Dein Wurzelhieb steckt Gegner in Brand.',a:'Wirf eine Chili wie einen Molotow. Brennt auch Dornen weg.'},
  kaktus:{n:'Kugelkaktus',cd:14,p:'Wer dich schlägt, nimmt selbst Schaden.',a:'Stachelschild: 4 Sekunden kaum Schaden, doppelte Stacheln.'},
