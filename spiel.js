@@ -3,7 +3,7 @@
 const $=i=>document.getElementById(i);let cv=$('c'),g=zeichner(cv);
 // Darf die Grafikeinheit die Bilder nicht lesen, geht es mit der normalen Zeichenfläche weiter
 function zeichnerPruefen(){if(!g.webgl)return;try{g.drawImage(IMG.fig,0,0,1,1);g.fertig()}catch(e){const n=document.createElement('canvas');n.id='c';cv.replaceWith(n);cv=n;g=cv.getContext('2d',{alpha:false});massAlt='';mass()}}
-const IMG={},laden=(n,u)=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{IMG[n]=i;ok()};i.onerror=()=>no(new Error(u));i.src=u});
+const IMG={},laden=(n,u)=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{IMG[n]=i;ok()};i.onerror=()=>no(new Error(u));if(window.vorLaden)vorLaden(u).then(v=>{i.src=v});else i.src=u});
 
 /* ---------- Spielstand ---------- */
 const KEY='pflanzenabenteuer2',KEYALT='pflanzenabenteuer1';
