@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Moderwald</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="stil.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0a0810"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moderwald"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>#webinfo{position:absolute;right:0;bottom:0;max-width:43%;z-index:6;padding:8px calc(14px + var(--sr)) calc(8px + var(--su)) 14px;text-align:left;font-size:17px;line-height:1.2;background:#0a0810d0;color:#e8dcb8;pointer-events:none}</style></head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="hud">
+    <div id="pl"><canvas id="kopf" width="60" height="60"></canvas><b id="lv">1</b>
+      <div class="bars"><div class="bar hp"><i id="bhp"></i><span id="thp"></span></div><div class="bar au"><i id="bau"></i></div><div class="bar xp"><i id="bxp"></i></div></div></div>
+    <button id="quest" aria-label="Tipp zum Ziel"><span></span><small></small></button>
+    <div id="res"><span id="rb"></span><span id="rd"></span><button id="mapb" aria-label="Karte öffnen"></button><button id="bag" aria-label="Menü öffnen"></button></div>
+    <div id="boss" hidden><b id="bname"></b><div class="bar hp"><i id="bbar"></i></div></div>
+    <div id="fps" hidden></div>
+    <div id="tut" role="status" hidden></div>
+    <div id="toast" role="status"></div>
+  </div>
+  <div id="ctl">
+    <div id="joyzone"></div><div id="joy"><i></i></div>
+    <div id="fang"></div>
+    <button id="use" hidden></button>
+    <button id="atk" class="rund" aria-label="Wurzelhieb"></button>
+    <button id="roll" class="rund" aria-label="Ausweichrolle"></button>
+    <button id="heal" class="rund" aria-label="Mondwasser trinken"></button>
+    <div id="slots"></div>
+  </div>
+  <div id="panel" hidden><div id="box"></div></div>
+  <div id="load">Die Welt wächst …</div>
+</div>
+<script src="gl.js"></script>
+<script src="atlas.js"></script>
+<script src="anim.js"></script>
+<script src="boden.js"></script>
+<script src="karte.js"></script>
+<script src="daten.js"></script>
+<script src="spiel.js"></script>
+<script src="baum.js"></script>
+<script src="gegner.js"></script>
+<script src="raeume.js"></script>
+<script src="dungeon.js"></script>
+<script src="malen.js"></script>
+<script src="symbole.js"></script>
+<script src="leben.js"></script>
+<script src="dorf.js"></script>
+<script src="geschichten.js"></script>
+<script src="dschungel.js"></script>
+<script src="moor.js"></script>
+<script src="wueste.js"></script>
+<script src="urbaum.js"></script>
+<script src="extra.js"></script>
+<script src="tiefen.js"></script>
+<script src="rund.js"></script>
+<script src="ende.js"></script>
+<script src="titel.js"></script>
+<script src="fuehrung.js"></script>
+<script src="faden.js"></script>
+<script src="fenster.js"></script>
+<script src="ton.js"></script>
+<script src="web.js"></script>
+</body></html>
