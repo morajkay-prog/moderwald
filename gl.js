@@ -17,10 +17,10 @@ function zeichner(cv){
  const pack=(c,al)=>{const a=cl(c[3]*al,0,1);return((a*255&255)<<24|(c[2]*a&255)<<16|(c[1]*a&255)<<8|(c[0]*a&255))>>>0};
  let a=1,b=0,c=0,d=1,e=0,f=0,alpha=1;const ST=[];
  const quad=(x0,y0,x1,y1,x2,y2,x3,y3,u0,v0,u1,v1,k)=>{if(n>=MAX)raus();let i=n*20;F[i]=x0;F[i+1]=y0;F[i+2]=u0;F[i+3]=v0;U[i+4]=k;F[i+5]=x1;F[i+6]=y1;F[i+7]=u1;F[i+8]=v0;U[i+9]=k;F[i+10]=x2;F[i+11]=y2;F[i+12]=u1;F[i+13]=v1;U[i+14]=k;F[i+15]=x3;F[i+16]=y3;F[i+17]=u0;F[i+18]=v1;U[i+19]=k;n++};
- const eck=(x,y,w,h,u0,v0,u1,v1,k)=>quad(a*x+c*y+e,b*x+d*y+f,a*(x+w)+c*y+e,b*(x+w)+d*y+f,a*(x+w)+c*(y+h)+e,b*(x+w)+d*(y+h)+f,a*x+c*(y+h)+e,b*x+d*(y+h)+f,u0,v0,u1,v1,k);
+ const eck=(x,y,w,h,u0,v0,u1,v1,k)=>quad(a*(x+G.neig)+c*y+e,b*x+d*y+f,a*(x+w+G.neig)+c*y+e,b*(x+w)+d*y+f,a*(x+w)+c*(y+h)+e,b*(x+w)+d*(y+h)+f,a*x+c*(y+h)+e,b*x+d*(y+h)+f,u0,v0,u1,v1,k);
  let P=[],BU=null;
  const buchstaben=()=>{const Z=[...new Set([...' !"#%&\'()*+,-./0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüß„“–…×é'])],c=document.createElement('canvas');c.width=1024;c.height=1024;const q=c.getContext('2d'),m={},f='400 36px "Jersey 15",sans-serif';q.font=f;let x=0,y=0;for(const z of Z){const w=Math.ceil(q.measureText(z).width);if(x+w+18>1024){x=0;y+=56}m[z]=[x,y,w];x+=w+18}const h=y+56;c.height=h*2;q.font=f;q.lineJoin='round';q.lineWidth=8;q.strokeStyle=q.fillStyle='#fff';for(const z in m){q.strokeText(z,m[z][0]+8,m[z][1]+42);q.fillText(z,m[z][0]+8,m[z][1]+h+42)}BU={c,m,h}};
- const G={fillStyle:'#000',strokeStyle:'#000',lineWidth:1,lineCap:'butt',lineJoin:'round',font:'',textAlign:'center',webgl:true,blitz:0,vorab(q){if(!verloren)textur(q)},
+ const G={fillStyle:'#000',strokeStyle:'#000',lineWidth:1,lineCap:'butt',lineJoin:'round',font:'',textAlign:'center',webgl:true,blitz:0,neig:0,vorab(q){if(!verloren)textur(q)},
   get globalAlpha(){return alpha},set globalAlpha(v){alpha=cl(v,0,1)||0},get globalCompositeOperation(){return misch},set globalCompositeOperation(v){if(v!==misch){raus();misch=v;blend()}},get imageSmoothingEnabled(){return glatt},set imageSmoothingEnabled(v){glatt=!!v},
   mass(w,h){raus();W=w;Hh=h;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uM,2/w,2/h)},
   save(){ST.push([a,b,c,d,e,f,alpha,misch,glatt,G.fillStyle,G.strokeStyle,G.lineWidth,G.lineCap])},restore(){const s=ST.pop();if(!s)return;[a,b,c,d,e,f,alpha]=s;G.globalCompositeOperation=s[7];glatt=s[8];G.fillStyle=s[9];G.strokeStyle=s[10];G.lineWidth=s[11];G.lineCap=s[12]},
