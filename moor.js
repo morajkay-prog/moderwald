@@ -42,7 +42,7 @@ const HAZART={
 function gasZuend(h,t){h.z=1;h.t=t;h.d.s='gasauf';flaechen.push({x:h.x,y:h.y,r:86,wind:t,d:t,dmg:0,t:0,still:1});if(hyp(H.x-h.x,H.y-h.y)<300)piep(120,.25,'sine',.04,80)}
 function gasPlatzt(h){h.z=2;h.t=2.2;h.d.s='gas';const feuer=H.fackel>0&&hyp(H.x-h.x,H.y-h.y)<160||flaechen.some(f=>f.feuer&&hyp(f.x-h.x,f.y-h.y)<130)||gegner.some(e=>e.brand>0&&hyp(e.x-h.x,e.y-h.y)<120),r=feuer?160:84;fx.push({a:'bumm',x:h.x,y:h.y,t:0,d:.4,gift:feuer?0:1,k:feuer?1.4:.7});rausch(.25,feuer?.25:.1,feuer?900:400);for(const e of gegner.slice())if(hyp(e.x-h.x,e.y-h.y)-e.r<r)treffe(e,(feuer?120:36)*pm_(),h.x,h.y,1);if(hyp(H.x-h.x,(H.y-h.y)*1.3)<r+4){aua((feuer?26:13)*giftK()*(1+drall(2)*.04),null);if(!feuer&&H.hp>0)H.gift=Math.max(H.gift||0,2.5)}}
 /* Dichter Nebel: kommt und geht. Gegner tauchen erst spät daraus auf */
-let nebD=0;const nebelSoll=()=>Z=='welt'&&gebiet(H.x,H.y)==2?cl(.45+.55*Math.sin(S.zeit/47),0,1)*(hatEq('nachtkerze')&&nacht()>.4?.5:1):0;
+let nebD=0;const nebelSoll=()=>Z=='welt'&&gebiet(H.x,H.y)==2?cl(.45+.55*Math.sin(S.zeit/47),0,1)*(heil_()?.18:1)*(hatEq('nachtkerze')&&nacht()>.4?.5:1):0;
 const nebelSicht=()=>lerp(900,250,nebD)*(1+.2*ausr('laterne'))*(S.leb.beg=='irrlicht'?1.3:1),nebelAlpha=e=>{if(nebD<.05||e.d.boss)return 1;const q=hyp(e.x-H.x,(e.y-H.y)*1.25),s=nebelSicht();return cl(1-(q-s)/150,.05,1)};
 function nebelMalen(){if(nebD<.05)return;g.globalAlpha=nebD*.5/(1+.12*ausr('laterne'));for(let i=0;i<4;i++){const W=1100,x=((i*430+zeit*(14+i*5))%(VB+W*1.3))-W;g.drawImage(schein.nebel,x,(i*173)%VH-170,W,380)}g.globalAlpha=1}
 

@@ -230,3 +230,15 @@ body{-webkit-touch-callout:none}
 /* Tippfläche der Knoten im Baum größer als das Bild */
 .knot::before{content:"";position:absolute;inset:-10px;border-radius:inherit}
 .kzeile{display:flex!important;align-items:center;gap:8px}
+
+/* Ziel oben in der Mitte: kleine runde Zeile, antippbar */
+#quest,.eng #quest{pointer-events:auto;top:8px;left:50%;right:auto;transform:translateX(-50%);max-width:min(34%,330px);min-height:30px;padding:4px 15px 5px;border:0;border-radius:17px;outline:1.5px solid #b8843a90;background:#120e14b8;color:#f3e6c4;font-size:16px;line-height:1.08;text-shadow:none}
+#quest::before{content:'';position:absolute;inset:-8px -14px}
+#quest span{text-wrap:balance}
+#quest.weist{outline:2px solid #ffe070;color:#ffe9a0}
+#quest.lang{max-width:min(46%,440px);background:#120e14e6;font-size:17px}
+
+/* Bildergeschichten: das ganze Bild zeigen, Ränder weich ins Schwarze */
+.bildschau:not(.abspann) .szene.ganz{object-fit:contain;object-position:50% 100%;height:calc(100% - 94px);-webkit-mask:linear-gradient(#000 92%,#0000);mask:linear-gradient(#000 92%,#0000)}
+.bildschau .ganz~.unterschrift{background:none!important;padding:0 12px 8px!important}
+@media (orientation:portrait){.bildschau:not(.abspann) .szene.ganz{object-position:50% 45%;-webkit-mask:none;mask:none}}

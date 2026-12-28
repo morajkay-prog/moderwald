@@ -67,7 +67,7 @@ function baumStand(){const F=S.leb.fl,n=[0,1,2,3].filter(z=>S.dst[z]).length,p=F
  if(p!==URB.p){URB.p=p;HEIL.male(URB.c,p);URB.c.neu=1}if(URB.l)URB.l.c=F.ende?'gold':'lila';
  // Auch tote Bäume in befreiten Gebieten treiben ohne Neuladen wieder aus
  const g_=Object.keys(S.dst).length;if(URB.g!==g_||URB.o!==OW){URB.g=g_;URB.o=OW;for(const L of OW.deko.m.values())for(const d of L)if(/^(tot|schaedel|schatt1)/.test(d.s)){const z=gebiet(d.x,d.y);if(S.dst[z])d.s=geheilt(d.s,z)}}
- if(F.kronen===undefined)F.kronen=S.spiel>200?n:0;if(n>F.kronen){F.kronen=n;spaeter.push({t:9,f:()=>sag(['','Weit weg, in der Mitte der Welt, wird eine Krone des Urbaums grün.','Noch eine Krone des Urbaums trägt wieder Blätter.','Drei Kronen des Urbaums sind wieder grün.','Vier Kronen sind grün. Nur der Stamm des Urbaums ist noch krank.'][n],5)})}}
+ weltHeilen();if(F.kronen===undefined)F.kronen=S.spiel>200?n:0;if(n>F.kronen){F.kronen=n;spaeter.push({t:9,f:()=>sag(['','Weit weg, in der Mitte der Welt, wird eine Krone des Urbaums grün.','Noch eine Krone des Urbaums trägt wieder Blätter.','Drei Kronen des Urbaums sind wieder grün.','Vier Kronen sind grün. Nur der Stamm des Urbaums ist noch krank.'][n],5)})}}
 // Nach dem Ende schweben Blüten und Lichtpunkte um den Baum
 function baumLeben(dt){if(Z!='welt'||offen||!S.leb.fl.ende)return;const[x,y]=GEB[4].dg;if(hyp(H.x-x,H.y-y)>900||rnd()>dt*9)return;const gold=rnd()<.5;fx.push({a:'funke',x:x+rnd(-250,250),y:gold?y-rnd(60):y-160-rnd(300),t:0,d:rnd(1.6,2.8),c:gold?'#ffe27a':rnd()<.5?'#fff4e4':'#b4e04c',vx:rnd(-14,14)})}
 function heilSchau(ende){animHol('wbruder');panel('heilung',ende)}

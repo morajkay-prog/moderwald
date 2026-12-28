@@ -22,7 +22,7 @@ function setQ(id,st,still){const neu_=!Q(id);S.leb.q[id]=st;if(st<99)neuVerfolge
 function geschZiel(){const F=S.auf.folge;return typeof F=='string'&&F.startsWith('g:')?storyZiel(F.slice(2)):null}
 function storyZiel(id){const q=GESCH[id],st=Q(id);if(!q||!st||st==99)return null;const z=q.z[st]&&q.z[st]();return{t:text_(q.t[st]),...(z?{x:z[0],y:z[1]}:{}),tipp:q.tipp}}
 const geschOffen=()=>Object.keys(GESCH).filter(id=>Q(id)&&Q(id)<99);
-const lohnen=(bern,dueng,xp)=>{S.bern+=bern;S.dueng+=dueng;gibA(xp);return'Du bekommst '+[bern&&bern+' Bernstein',dueng&&dueng+' Dünger','Erfahrung'].filter(Boolean).join(', ')+'.'};
+const lohnen=(bern,dueng,xp)=>{S.bern+=bern;S.dueng+=dueng;gibA(xp*(S.dst[0]?2:1));return'Du bekommst '+[bern&&bern+' Bernstein',dueng&&dueng+' Dünger','Erfahrung'].filter(Boolean).join(', ')+'.'};
 
 /* ---------- Wer hat gerade etwas zu erzählen? ---------- */
 const JETZT={

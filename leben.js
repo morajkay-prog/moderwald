@@ -30,4 +30,3 @@ function tutNeu(){S.leb.tut=0;tutN=0;zu();tutZeigen()}
 // Wird in jedem Schritt aufgerufen
 function lebSchritt(dt,m){if(m&&(m.x||m.y)){if(H.wurz>0){H.wurz-=dt;if(rnd()<dt*30)staub(H.x+rnd(-20,20),H.y);wackel=Math.max(wackel,.12);if(H.wurz<=0){H.wurz=0;S.leb.wach=1;T.pflanze();for(let i=0;i<20;i++)fx.push({a:'teil',x:H.x,y:H.y,vx:rnd(-190,190),vy:rnd(-260,-60),t:0,d:.6,c:['#4a3420','#6a5238','#3a2a1c'][i%3]});sag('Du bist frei.',2.5);tutN=0;tutZeigen()}}else tut('laufen',dt)}}
 // Taste T: Tipp zum aktuellen Ziel
-function zielTipp(){tippZeigen(30)}

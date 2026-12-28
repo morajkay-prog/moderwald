@@ -2,10 +2,10 @@
 /* Titelbild, drei Spielstände mit Schwierigkeit, Bilderschau (Prolog und Ende), Umzug eines Spielstands auf ein anderes Gerät.
    Jeder Platz hat seinen eigenen Schlüssel im Speicher. Platz 1 nutzt den alten Schlüssel, damit der bisherige Stand bleibt.
    Ein gelöschter Platz hinterlässt {weg:1,t}, damit ihn die Kopie im Konto nicht zurückholt. */
-const SCHWER=[{n:'Leicht',hp:.75,dmg:.6,t:'Für die Geschichte. Gegner halten weniger aus und treffen schwächer.'},{n:'Mittel',hp:1,dmg:1,t:'So ist das Spiel gedacht.'},{n:'Schwer',hp:1.5,dmg:1.6,t:'Gegner halten mehr aus und treffen hart. Ausweichen ist Pflicht.'}];
+const SCHWER=[{n:'Leicht',hp:.75,dmg:.6,t:'Für die Geschichte. Gegner halten weniger aus und treffen schwächer.'},{n:'Mittel',hp:1,dmg:1,t:'So ist das Spiel gedacht.'},{n:'Schwer',hp:1.4,dmg:1.5,t:'Gegner halten mehr aus und treffen hart. Ausweichen ist Pflicht.'}];
 const schwer=()=>SCHWER[S.schwer]||SCHWER[1];
 // Auf Schwer treffen spätere Gebiete immer härter, sonst holen Amulette und Kräfte den Helden aus jeder Gefahr
-const schwerD=z=>S.schwer==2&&z>0?[0,3.8,3.8,3.7,4][Math.min(4,z)]:schwer().dmg;
+const schwerD=()=>schwer().dmg;
 let speicherVoll=0,SPLATZ=1;const platzKey=n=>n>1?KEY+'_'+n:KEY,roh=n=>{try{return localStorage.getItem(platzKey(n))||(n==1?localStorage.getItem(KEYALT):null)}catch(e){return null}},stand=n=>lese(roh(n)),
  ablegen=(n,s)=>{try{localStorage.setItem(platzKey(n),s);speicherVoll=0;return true}catch(e){if(!speicherVoll){speicherVoll=1;sag('Speichern hat nicht geklappt. Bitte schaff Platz auf dem Gerät oder nimm deinen Spielstand mit (Menü, Mehr).',9)}return false}},zeitVon=s=>{try{return JSON.parse(s).t||0}catch(e){return 0}};
 // Alle drei Plätze als ein Dokument für das Konto. Platz 1 behält die alten Feldnamen
@@ -29,7 +29,7 @@ const STELL={titel:{f:['#0c1220','#26384a'],m:[['urbaum',290,176,.62],['tot1',40
  ende2:{f:['#1c1430','#5a3a40'],b:'#3a3a28',m:[['brunnen',200,166,1],['held3',150,184,1.6],['held1',245,186,1.3],['eichel',280,186,1.2],['licht',60,150,1.2],['licht',340,150,1.2]]},
  tropfen:{f:['#000','#0c0a14'],b:'#08060c',m:[['schattling',200,130,.5]]},
  ende3:{f:['#14283c','#88b8d0'],b:'#a8c8d8',m:[['eistor',200,176,.9],['schattling',206,176,.7]],s:1}};
-function szenenBild(n){if(SBILD.has(n)){const i=el('img','szene');i.src='b/'+n+'.webp';i.alt='';return i}
+function szenenBild(n){if(SBILD.has(n)){const i=el('img',n.startsWith('s_')?'szene ganz':'szene');i.src='b/'+n+'.webp';i.alt='';return i}
  const q=STELL[n]||STELL.titel,c=el('canvas','szene'),x=c.getContext('2d');c.width=400;c.height=200;x.imageSmoothingEnabled=false;const v=x.createLinearGradient(0,0,0,150);v.addColorStop(0,q.f[0]);v.addColorStop(1,q.f[1]);x.fillStyle=v;x.fillRect(0,0,400,200);x.fillStyle=q.b||'#16201c';x.fillRect(0,150,400,50);for(let i=0;i<260;i++){x.fillStyle=i%2?'rgba(0,0,0,.14)':'rgba(255,255,255,.06)';x.fillRect(hash(i,3)*400|0,150+(hash(3,i)*50|0),3,1)}
  for(const[a,X,Y,k]of q.m){const p=ATLAS[a];if(!p)continue;const s=k*(p[2]>120?.62:p[6]>1?1:.8);if(q.dunkel)x.filter='brightness(.12)';x.drawImage(FI(a),p[0],p[1],p[2],p[3],Math.round(X-p[4]*s),Math.round(Y-p[5]*s),p[2]*s,p[3]*s);x.filter='none'}
  if(q.n){x.fillStyle='rgba(10,8,24,.32)';x.fillRect(0,0,400,200)}if(q.s)for(let i=0;i<70;i++){x.fillStyle='#fff';x.fillRect(hash(i,1)*400|0,hash(1,i)*200|0,2,2)}return c}

@@ -56,8 +56,10 @@ const SCHWACH=[['sporling','knochenratte'],['moderkaefer'],['schlammling'],['dor
 const DRAUSSEN={hp:.95,dmg:.65,xp:1.9};
 // Camps sind härter als Streuner: 1 das erste Camp am Dorf, 2 kleine, 3 große Camps. zug = wie viele zugleich angreifen
 const CAMP=[null,{hp:1.1,dmg:.75,zug:2},{hp:1.6,dmg:.9,zug:2},{hp:2.7,dmg:1.35,zug:3}];
+// Im Dungeon je Gebiet [Leben, Schaden]: erst Welt (nichts), dann Bosse, dann alle anderen
+const DGK=[[1,1],[[1.2,1.15],[1.65,1.6],[1.9,1.75],[1.85,1.55],[1,1.15]],[[1.3,1.2],[1.8,1.7],[2,1.7],[1.7,1.75],[1.8,1.75]]];
 // Stärke je Gebiet
-const GF=[{hp:1,d:1,x:1},{hp:2.3,d:1.5,x:2.2},{hp:4.4,d:2.1,x:4},{hp:7.2,d:2.8,x:6.5},{hp:11,d:3.6,x:10}];
+const GF=[{hp:1,d:1,x:1},{hp:2.4,d:3,x:2.2},{hp:4.4,d:5.5,x:4},{hp:7.4,d:9.6,x:6.5},{hp:12,d:16,x:10}];
 const DU=[{k:'kapelle',ein:'kapelle',mob:['moench','kerze','speier','gloeckner'],boss:'bischof',falle:'stachel',amb:[112,110,146],li:'warm'},{k:'tempel',ein:'tempel',mob:['kannen','spinne','schlange','steinw'],boss:'koenigin',falle:'schuss',amb:[108,140,116],li:'gruen'},{k:'festung',ein:'festung',mob:['leiche','hexe','egel','irrlicht'],boss:'kroete',falle:'stachel',amb:[96,130,134],li:'tuerkis'},{k:'grab',ein:'wuestengrab',mob:['mumie','skorpion','schakal','golem'],boss:'pharao',falle:'schuss',amb:[156,128,112],li:'warm'},{k:'urbaum',ein:'urbaum',mob:['irrlicht','hexe','schakal','steinw'],boss:'schatten',falle:'beide',amb:[112,92,150],li:'lila'}];
 const MINI=[['Knochenhans','skelett'],['Alter Borkenbeißer','wolf'],['Mama Achtbein','spinne'],['Der Tempelbrecher','steinw'],['Schlammgrete','leiche'],['Der Langschnabel','hexe'],['Giftschere','skorpion'],['Der Dünenkoloss','golem']];
 const RETTE=[['Moosmarie','kennt sich mit Heilkräutern aus: +15 Leben.'],['Tannenzapf','baut Truhen: 10 % mehr Bernstein.'],['Opa Wurzel','erzählt Geschichten: 5 % mehr Erfahrung.'],['Lianenlotte','bindet Seile: Du läufst etwas schneller.'],['Schilfpeter','fischt Mondwasser: Du trägst 2 Flaschen mehr.'],['Nebelnora','kennt das Moor: +25 Leben.'],['Dattelino','handelt gut: Der Laden wird 15 % billiger.'],['Steinfried','hilft dem Schmied: Ausrüstung kostet 15 % weniger.']];

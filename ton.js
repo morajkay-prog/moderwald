@@ -39,7 +39,7 @@ function schauen(){
  const dg=Z!='welt'&&DG?dgZ():-1,boss=dg>=0&&gegner.find(e=>e.d&&e.d.boss&&!ruhig(e));let n=0;for(const e of gegner)if(!ruhig(e)&&Math.abs(e.x-H.x)<560&&Math.abs(e.y-H.y)<420)n++;
  const dorf=dg<0&&inDorf(H.x,H.y,60),nah=zeitJ()-kampfT<4;if(n)kampfT=zeitJ();
  ort=dg>=0?GEBIETE[dg]||'wald':dorf?'dorf':GEBIETE[gebiet(H.x,H.y)]||'wald';
- const stueck=boss?(dg==4&&/^(schatten|kern)$/.test(boss.t)?'ende':'boss'):dorf&&n?'wald':ort;
+ const stueck=boss?(dg==4&&/^(schatten|kern)$/.test(boss.t)||boss.t=='e-moder'?'ende':'boss'):dorf&&n?'wald':ort;
  spiele(stueck);
  mehr(boss?(boss.t=='kern'||boss.hp<boss.mx*.4?1:0):n>2?.95:n?.65:nah&&jetzt&&jetzt.mehr?jetzt.mehr:0);
  zu(p.m.gain,EIN.musik*(tot?.15:offen?.45:1)*(boss?.85:.8),tot?.6:.35);

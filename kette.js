@@ -59,7 +59,7 @@ PFLICHT[0]={get id(){const q=KETTE[kettenNr()];return q&&q.id||''},da:()=>true,f
 function kettenSchritt(){const F=S.leb.fl;if(F.kn===undefined)F.kn=F.ks=0;const i=kettenNr();if(i>1&&!F.kcamp)F.kcamp=1;
  if(F.kn<i&&!S.dst[0]){for(;F.kn<i;F.kn++){const l=KETTE[F.kn].lv;if(F.kn)gibXp(braucht()*.3,1);while(S.lv<l)gibXp(braucht()-S.xp+1,1)}zielQ=null;sichern()}
  if(F.ks>=i||S.dst[0]||offen||danach.length||!ruhigHier())return;const q=KETTE[i];if((!q||q.dorf)&&!inDorf(H.x,H.y))return;if(!q&&!F.kflieh)return;F.ks=i;zielQ=null;if(q&&q.start)q.start();
- rede((q?q.szene:KENDE).map(z=>z.slice()),{ende:()=>{if(q&&q.frei){S.pop=1;brettFuellen()}sichern()}})}
+ const los=()=>rede((q?q.szene:KENDE).map(z=>z.slice()),{ende:()=>{if(q&&q.frei){S.pop=1;brettFuellen()}sichern()}});if(q&&q.id=='dieb')serie('dorfabend',los);else los()}
 
 /* ---------- Nebengeschichten: erst nach der Hauptgeschichte, und höchstens zwei gleichzeitig ---------- */
 const NEBENMAX=2,JOBMAX=2;
@@ -99,13 +99,16 @@ function kapellenFlucht(e){if(e.t!='bischof'||S.dst[0]||S.leb.fl.kflieh||S.lv>=1
  rede([['bischof','Genug.'],['','Er legt die Klinge weg. Er braucht sie nicht. Unter den Bänken bewegt sich der Boden.'],['bischof','Du bist kein Baum. Du bist ein Ast, den jemand vergessen hat.'],['bischof','Dreißig Winter habe ich gewartet, dass einer von euch kommt. Und dann schicken sie mir einen Keim.'],['held','…'],['','Aus jeder Fuge wachsen Dornen. Deine Wurzeln laufen, bevor du es entscheidest.']],{ende:()=>{FLIEH.t=0}});return true}
 function fliehSchritt(dt){const F=FLIEH;if(!F||F.t<0)return;F.t+=dt;H.unv=1;H.hp=Math.max(H.hp,1);H.lahm=0;H.fest=0;const b=DG?DG.boss:null;if(!b){FLIEH=null;return}const x=(b.x0+b.x1)/2,y=b.y1+60,d=hyp(x-H.x,y-H.y)||1;F.r=d>20?{x:(x-H.x)/d,y:(y-H.y)/d}:{x:0,y:1};wackel=Math.max(wackel,.3);
  if((F.n=(F.n||0)-dt)<0){F.n=.13;const w=Math.atan2(F.r.y,F.r.x)+Math.PI+rnd(-1.1,1.1),q=rnd(50,150);flaechen.push({stachel:1,nur:1,x:H.x+Math.cos(w)*q,y:H.y+Math.sin(w)*q*.7,r:40,wind:.05,t:0,dmg:0,e:F.e});for(let i=0;i<3;i++)staub(H.x+rnd(-60,60),H.y+rnd(-30,30))}
- if(F.t>1.7)schwarz=Math.max(schwarz,(F.t-1.7)*1.6);if(F.t<2.5)return;S.leb.fl.kflieh=1;S.stat.flucht=1;FLIEH=null;S.leb.fl.bossN=null;DG=null;H.fackel=0;H.hp=Math.max(H.hp,hpMax()*.4);wechsel('welt',1000,4640);S.zeit+=(.6*480-S.zeit%480+480)%480;schwarz=2;kettenSchritt()}
+ if(F.t>1.7)schwarz=Math.max(schwarz,(F.t-1.7)*1.6);if(F.t<2.5)return;S.leb.fl.kflieh=1;S.stat.flucht=1;FLIEH=null;S.leb.fl.bossN=null;DG=null;H.fackel=0;H.hp=Math.max(H.hp,hpMax()*.4);wechsel('welt',1000,4640);S.zeit+=(.6*480-S.zeit%480+480)%480;schwarz=2;serie('flucht',kettenSchritt)}
 
-/* ---------- Tipps nur, wenn es länger nicht weitergeht ---------- */
+/* ---------- Ziel oben in der Mitte. Antippen zeigt den ganzen Tipp und den Pfeil, bis man dort ist ---------- */
 const TIPP={t:0,key:'',zeig:0,pfeil:0,text:''};
 const tippKurz=z=>{if(!z||!z.t)return'';return z.t+(z.tipp?'. '+z.tipp:'')};
-function tippZeigen(s=40){const z=DG?{t:dgTipp()}:ziel0();TIPP.text=tippKurz(z).replace('..','.');TIPP.zeig=9;TIPP.pfeil=s;TIPP.t=0;zielQ=null}
-function tippSchritt(dt){if(TIPP.zeig>0)TIPP.zeig-=dt;if(TIPP.pfeil>0)TIPP.pfeil-=dt;if(offen||H.hp<=0||FLIEH||MUM.los||DG&&DG.sieg)return;const z=DG?null:hauptZiel(),key=DG?'d'+DG.z+Object.keys(DG.an).length+DG.dinge.length:(z.t||'')+[S.rette.length,S.steine.length,Object.keys(S.offen).length,Object.keys(S.lg).length,S.inv.pilz,S.kennt.length];
- if(key!=TIPP.key){TIPP.key=key;TIPP.t=0;TIPP.pfeil=0;return}if(gegner.some(e=>e.z!='ruhe'&&e.z!='heim'))return;TIPP.t+=dt;if(TIPP.t>(DG?100:180))tippZeigen(30)}
-// Der gelbe Pfeil: nur bei einem Tipp, bei einer verfolgten Geschichte, auf der Flucht und zum verlorenen Inventar
+// Eine kurze Zeile, was gerade ansteht. Im Bosskampf und in Szenen steht dort nichts
+let ZZ={t:-9,s:''};function zielZeile(){if(!laeuft||FLIEH||!$('boss').hidden||DG&&DG.sieg)return'';if(Math.abs(zeit-ZZ.t)<.5)return ZZ.s;const z=zielQ||ziel();ZZ={t:zeit,s:(z&&z.t||'').replace(/\.$/,'')};return ZZ.s}
+function zielTipp(){if(TIPP.pfeil>0){TIPP.pfeil=TIPP.zeig=0;return}tippZeigen(1)}
+function tippZeigen(s=1){const z=DG?{t:dgTipp()}:ziel0();TIPP.text=tippKurz(z).replace('..','.');TIPP.zeig=9;TIPP.pfeil=s;TIPP.t=0;zielQ=null}
+function tippSchritt(dt){if(TIPP.zeig>0)TIPP.zeig-=dt;if(TIPP.pfeil>0){const q=zielQ;if(q&&q.x!==undefined&&hyp((q.zx??q.x)-H.x,(q.zy??q.y)-H.y)<(DG?90:130))TIPP.pfeil=0}if(offen||H.hp<=0||FLIEH||MUM.los||DG&&DG.sieg)return;const z=DG?null:hauptZiel(),key=DG?'d'+DG.z+Object.keys(DG.an).length+DG.dinge.length:(z.t||'')+[S.rette.length,S.steine.length,Object.keys(S.offen).length,Object.keys(S.lg).length,S.inv.pilz,S.kennt.length];
+ if(key!=TIPP.key){TIPP.key=key;TIPP.t=0;TIPP.pfeil=0;return}if(gegner.some(e=>e.z!='ruhe'&&e.z!='heim'))return;TIPP.t+=dt;if(TIPP.t>(DG?100:180))tippZeigen()}
+// Der gelbe Pfeil: nach dem Antippen des Ziels, bei einer verfolgten Geschichte, auf der Flucht und zum verlorenen Inventar
 const pfeilAn=()=>TIPP.pfeil>0||!!S.auf.folge||S.graeber.length>0&&!DG||MUM.los||!!(DG&&DG.flucht)||Q('dieb')==4||Q('ei')==1;

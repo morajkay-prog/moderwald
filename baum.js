@@ -2,34 +2,34 @@
 /* Fähigkeitenbaum. S.baum[id] = Punkte im Knoten. Drei Äste, je eine Entscheidung (oder), oben vier Lichtsamen, die nur Bosse öffnen.
    ast, x/y Platz auf dem Brett, max Punkte, von = Voraussetzung: einer dieser Knoten mit mindestens so vielen Punkten */
 const BAUMK={
- ri1:{ast:0,x:85,y:330,max:10,i:'i_rinde',s:'i_kaktus',n:'Dicke Rinde',t:p=>p*16+' mehr Leben'},
- ri2:{ast:0,x:30,y:256,max:5,s:'setzling',n:'Frisches Harz',t:p=>'Nach 5 Sekunden ohne Treffer heilst du '+zahlK(p*.8)+' % Leben in der Sekunde',von:['ri1',3]},
- ri3:{ast:0,x:85,y:256,max:5,s:'i_erz',n:'Borkenpanzer',t:p=>p*3+' % weniger Schaden',von:['ri1',3]},
- ri6:{ast:0,x:140,y:256,max:3,s:'i_mond',n:'Tiefe Wurzelblase',t:p=>'Mondwasser heilt '+p*8+' % mehr, und du trägst '+p+(p>1?' Flaschen':' Flasche')+' mehr',von:['ri1',3]},
- ri4:{ast:0,x:55,y:182,max:1,s:'kugelk',n:'Dornenrinde',t:()=>'Wer dich schlägt, nimmt selbst fast einen ganzen Hieb Schaden',von:['ri2',3,'ri3',3],oder:'ri5'},
- ri5:{ast:0,x:115,y:182,max:1,s:'heilfrucht',n:'Harzschild',t:()=>'Alle 25 Sekunden fängt eine Schicht Harz einen Treffer ganz ab',von:['ri2',3,'ri3',3],oder:'ri4'},
- ri7:{ast:0,x:85,y:112,max:1,s:'tot2',n:'Zweiter Austrieb',t:()=>'Ein tödlicher Treffer lässt dich mit einem Drittel Leben stehen. Alle 5 Minuten',von:['ri4',1,'ri5',1]},
- wu1:{ast:1,x:240,y:330,max:10,s:'stachel2',n:'Harter Hieb',t:p=>zahlK(p*2.5)+' mehr Schaden beim Hieb'},
- wu2:{ast:1,x:185,y:256,max:5,s:'tuft',n:'Flinke Wurzeln',t:p=>'Du läufst '+p*3+' % schneller und schlägst '+p*2+' % schneller',von:['wu1',3]},
- wu3:{ast:1,x:240,y:256,max:5,s:'scherbe',n:'Scharfe Spitze',t:p=>p*3+' % mehr besonders starke Treffer',von:['wu1',3]},
- wu6:{ast:1,x:295,y:256,max:3,s:'i_bambus',n:'Rollhieb',t:p=>'Deine Rolle verletzt Gegner, durch die du rollst: '+p*50+' % eines Hiebs',von:['wu1',3]},
- wu4:{ast:1,x:210,y:182,max:1,s:'stein',n:'Nachbeben',t:()=>'Der dritte Hieb lässt den Boden beben und trifft alle um dich herum',von:['wu2',3,'wu3',3],oder:'wu5'},
- wu5:{ast:1,x:270,y:182,max:1,s:'i_liane',n:'Wirbelsturm',t:()=>'Der Drehschlag lädt fast doppelt so schnell und trifft 35 % härter',von:['wu2',3,'wu3',3],oder:'wu4'},
- wu7:{ast:1,x:240,y:112,max:1,s:'schaedel',n:'Entwurzeln',t:()=>'Gegner mit weniger als 15 % Leben fallen sofort. Bosse und Streuner mit Namen nicht',von:['wu4',1,'wu5',1]},
- kr1:{ast:2,x:395,y:330,max:10,s:'i_chili',n:'Kräftige Triebe',t:p=>'Alle Pflanzen sind '+p*6+' % stärker'},
- kr2:{ast:2,x:340,y:256,max:5,s:'i_passion',n:'Schneller Saft',t:p=>'Pflanzen sind '+p*5+' % schneller wieder bereit',von:['kr1',3]},
- kr3:{ast:2,x:395,y:256,max:5,s:'i_loewe',n:'Blütenstaub',t:p=>'Nach einer Pflanzenkraft machst du 6 Sekunden lang '+p*5+' % mehr Schaden',von:['kr1',3]},
- kr6:{ast:2,x:450,y:256,max:3,s:'i_sack',n:'Reiche Ernte',t:p=>'Gegner lassen '+p*20+' % öfter Dünger fallen, und deine Pflanzen brauchen '+p*8+' % weniger Dünger',von:['kr1',3]},
+ ri1:{ast:0,x:85,y:330,max:10,i:'i_rinde',s:'i_kaktus',n:'Dicke Rinde',t:p=>p*10+' % mehr Leben'},
+ ri2:{ast:0,x:30,y:256,max:5,s:'setzling',n:'Frisches Harz',t:p=>'Nach 5 Sekunden ohne Treffer heilst du '+zahlK(p*1.4)+' % Leben in der Sekunde',von:['ri1',3]},
+ ri3:{ast:0,x:85,y:256,max:5,s:'i_erz',n:'Borkenpanzer',t:p=>p*6+' % weniger Schaden',von:['ri1',3]},
+ ri6:{ast:0,x:140,y:256,max:3,s:'i_mond',n:'Tiefe Wurzelblase',t:p=>'Mondwasser heilt '+p*15+' % mehr, und du trägst '+p+(p>1?' Flaschen':' Flasche')+' mehr',von:['ri1',3]},
+ ri4:{ast:0,x:55,y:182,max:1,s:'kugelk',n:'Dornenrinde',t:()=>'Wer dich schlägt, nimmt selbst eineinhalb Hiebe Schaden',von:['ri2',3,'ri3',3],oder:'ri5'},
+ ri5:{ast:0,x:115,y:182,max:1,s:'heilfrucht',n:'Harzschild',t:()=>'Alle 14 Sekunden fängt eine Schicht Harz einen Treffer ganz ab',von:['ri2',3,'ri3',3],oder:'ri4'},
+ ri7:{ast:0,x:85,y:112,max:1,s:'tot2',n:'Zweiter Austrieb',t:()=>'Ein tödlicher Treffer lässt dich mit halbem Leben stehen. Alle 4 Minuten',von:['ri4',1,'ri5',1]},
+ wu1:{ast:1,x:240,y:330,max:10,s:'stachel2',n:'Harter Hieb',t:p=>p*12+' % mehr Schaden beim Hieb'},
+ wu2:{ast:1,x:185,y:256,max:5,s:'tuft',n:'Flinke Wurzeln',t:p=>'Du läufst '+p*4+' % schneller und schlägst '+p*5+' % schneller',von:['wu1',3]},
+ wu3:{ast:1,x:240,y:256,max:5,s:'scherbe',n:'Scharfe Spitze',t:p=>p*6+' % mehr besonders starke Treffer',von:['wu1',3]},
+ wu6:{ast:1,x:295,y:256,max:3,s:'i_bambus',n:'Rollhieb',t:p=>'Deine Rolle verletzt Gegner, durch die du rollst: '+p*90+' % eines Hiebs',von:['wu1',3]},
+ wu4:{ast:1,x:210,y:182,max:1,s:'stein',n:'Nachbeben',t:()=>'Der dritte Hieb lässt den Boden beben und trifft alle um dich herum mit 130 % eines Hiebs',von:['wu2',3,'wu3',3],oder:'wu5'},
+ wu5:{ast:1,x:270,y:182,max:1,s:'i_liane',n:'Wirbelsturm',t:()=>'Der Drehschlag lädt fast doppelt so schnell und trifft 70 % härter',von:['wu2',3,'wu3',3],oder:'wu4'},
+ wu7:{ast:1,x:240,y:112,max:1,s:'schaedel',n:'Entwurzeln',t:()=>'Gegner mit weniger als 25 % Leben fallen sofort. Bosse und Streuner mit Namen nicht',von:['wu4',1,'wu5',1]},
+ kr1:{ast:2,x:395,y:330,max:10,s:'i_chili',n:'Kräftige Triebe',t:p=>'Alle Pflanzen sind '+p*12+' % stärker'},
+ kr2:{ast:2,x:340,y:256,max:5,s:'i_passion',n:'Schneller Saft',t:p=>'Pflanzen sind '+p*8+' % schneller wieder bereit',von:['kr1',3]},
+ kr3:{ast:2,x:395,y:256,max:5,s:'i_loewe',n:'Blütenstaub',t:p=>'Nach einer Pflanzenkraft machst du 6 Sekunden lang '+p*10+' % mehr Schaden',von:['kr1',3]},
+ kr6:{ast:2,x:450,y:256,max:3,s:'i_sack',n:'Reiche Ernte',t:p=>'Gegner lassen '+p*35+' % öfter Dünger fallen, und deine Pflanzen brauchen '+p*12+' % weniger Dünger',von:['kr1',3]},
  kr4:{ast:2,x:365,y:182,max:1,s:'i_sonne',n:'Doppelblüte',t:()=>'Bei jeder vierten Pflanzenkraft ist die Pflanze sofort wieder bereit',von:['kr2',3,'kr3',3],oder:'kr5'},
- kr5:{ast:2,x:425,y:182,max:1,s:'i_kraut',n:'Lebenssaft',t:()=>'Jede Pflanzenkraft heilt dich um 10 % deines Lebens',von:['kr2',3,'kr3',3],oder:'kr4'},
- kr7:{ast:2,x:395,y:112,max:1,s:'lichtblume',n:'Urkraft',t:()=>'Jeder besiegte Gegner lädt alle Pflanzen um 1,5 Sekunden auf',von:['kr4',1,'kr5',1]},
+ kr5:{ast:2,x:425,y:182,max:1,s:'i_kraut',n:'Lebenssaft',t:()=>'Jede Pflanzenkraft heilt dich um 16 % deines Lebens',von:['kr2',3,'kr3',3],oder:'kr4'},
+ kr7:{ast:2,x:395,y:112,max:1,s:'lichtblume',n:'Urkraft',t:()=>'Jeder besiegte Gegner lädt alle Pflanzen um 3 Sekunden auf',von:['kr4',1,'kr5',1]},
  li0:{licht:0,x:60,y:36,max:3,s:'i_falle',n:'Samen des Bischofs',t:p=>lichtT('im Dschungel',p)},
  li1:{licht:1,x:180,y:36,max:3,s:'i_passion',n:'Samen der Königin',t:p=>lichtT('im Nebelmoor',p)},
  li2:{licht:2,x:300,y:36,max:3,s:'i_loewe',n:'Samen des Krötenkönigs',t:p=>lichtT('in der Dornenwüste',p)},
  li3:{licht:3,x:420,y:36,max:3,s:'i_sonne',n:'Samen des Pharaos',t:p=>lichtT('am Urbaum',p)},
- ring:{x:240,y:402,max:40,s:'baum2',n:'Jahresring',t:p=>p+' % mehr Leben, Schaden und Pflanzenkraft',ab:20}};
-const zahlK=n=>(''+Math.round(n*10)/10).replace('.',','),lichtT=(o,p)=>p*6+' % mehr Schaden und '+p*5+' % weniger erlittener Schaden '+o;
-const B=id=>S.baum[id]||0,baumSumme=()=>Object.values(S.baum).reduce((a,b)=>a+b,0),ringK=()=>1+B('ring')*.01;
+ ring:{x:240,y:402,max:40,s:'baum2',n:'Jahresring',t:p=>p*2+' % mehr Leben, Schaden und Pflanzenkraft',ab:20}};
+const zahlK=n=>(''+Math.round(n*10)/10).replace('.',','),lichtT=(o,p)=>p*12+' % mehr Schaden und '+p*8+' % weniger erlittener Schaden '+o;
+const B=id=>S.baum[id]||0,baumSumme=()=>Object.values(S.baum).reduce((a,b)=>a+b,0),ringK=()=>1+B('ring')*.02;
 const lichtHier=()=>{const z=Z=='welt'?H?gebiet(H.x,H.y):0:DG?dgZ():0;return z>0?B('li'+(z-1)):0};
 // Warum geht es noch nicht? Leerer Text heißt: man kann hier einen Punkt setzen
 function baumNein(id){const q=BAUMK[id];if(B(id)>=q.max)return'Ganz ausgewachsen.';if(q.oder&&B(q.oder))return'Du hast dich für „'+BAUMK[q.oder].n+'“ entschieden. Beim Neuverteilen kannst du wechseln.';if(q.licht!==undefined&&!S.dst[q.licht])return'Diesen Zweig öffnet erst: '+GT[DU[q.licht].boss].n+'.';if(q.ab&&baumSumme()<q.ab)return'Wächst, sobald '+q.ab+' Punkte im Baum stecken.';if(q.von){let ok=false,t=[];for(let i=0;i<q.von.length;i+=2){if(B(q.von[i])>=q.von[i+1])ok=true;t.push(q.von[i+1]>1?q.von[i+1]+' Punkte in „'+BAUMK[q.von[i]].n+'“':'„'+BAUMK[q.von[i]].n+'“')}if(!ok)return'Braucht '+t.join(' oder ')+'.'}return S.pkt<1?'Du hast keinen Punkt frei. Mit jedem Level kommt einer dazu.':''}
@@ -57,19 +57,20 @@ function baumFenster(b){if(S.baumNeu){b.append(el('p','stat',S.baumNeu+' Punkte 
  w.append(rr,d);b.append(w);kraftListe(b)}
 
 /* ---------- Wirkungen, die mehr als eine Zahl ändern ---------- */
-function baumSchritt(dt){H.ruheT=(H.ruheT||0)+dt;H.harz=Math.max(0,(H.harz||0)-dt);H.staubT=Math.max(0,(H.staubT||0)-dt);if(B('ri2')&&H.ruheT>5&&H.hp>0)heil(hpMax()*.008*B('ri2')*dt);if(H.hp>0&&hatB('bad'))heil(hpMax()*.006*dt);
- if(H.rolle>0&&B('wu6')){H.rollT=H.rollT||new Set;for(const e of gegner.slice())if(!H.rollT.has(e)&&hyp(e.x-H.x,e.y-H.y)<34+e.r){H.rollT.add(e);treffe(e,hieb()*.5*B('wu6'),H.x,H.y)}}else if(H.rollT)H.rollT=null}
-const pflanzeWirkt=p=>{H.staubT=6;amuPflanze();if(B('kr5'))heil(hpMax()*.1);if(B('kr4')&&(H.blN=(H.blN||0)+1)%4==0){H.cd[p]=.5;zahl(H.x,H.y-120,'Doppelblüte','#ffb0e0')}};
-function nachbeben(){const r=165;wackel=Math.max(wackel,.22);fx.push({a:'ring',x:H.x,y:H.y-10,t:0,d:.4,c:'#d8b060'},{a:'krater',x:H.x,y:H.y,t:0,d:.5,g:2});for(const e of gegner.slice())if(hyp(e.x-H.x,(e.y-H.y)*1.2)-e.r<r)treffe(e,hieb()*.7,H.x,H.y);froschHieb(H.x,H.y,r)}
+function baumSchritt(dt){H.ruheT=(H.ruheT||0)+dt;H.harz=Math.max(0,(H.harz||0)-dt);H.staubT=Math.max(0,(H.staubT||0)-dt);if(B('ri2')&&H.ruheT>5&&H.hp>0)heil(hpMax()*.014*B('ri2')*dt);if(H.hp>0&&hatB('bad'))heil(hpMax()*.006*dt);
+ if(H.rolle>0&&B('wu6')){H.rollT=H.rollT||new Set;for(const e of gegner.slice())if(!H.rollT.has(e)&&hyp(e.x-H.x,e.y-H.y)<34+e.r){H.rollT.add(e);treffe(e,hieb()*.9*B('wu6'),H.x,H.y)}}else if(H.rollT)H.rollT=null}
+const pflanzeWirkt=p=>{H.staubT=6;amuPflanze();if(B('kr5'))heil(hpMax()*.16);if(B('kr4')&&(H.blN=(H.blN||0)+1)%4==0){H.cd[p]=.5;zahl(H.x,H.y-120,'Doppelblüte','#ffb0e0')}};
+function nachbeben(){const r=165;wackel=Math.max(wackel,.22);fx.push({a:'ring',x:H.x,y:H.y-10,t:0,d:.4,c:'#d8b060'},{a:'krater',x:H.x,y:H.y,t:0,d:.5,g:2});for(const e of gegner.slice())if(hyp(e.x-H.x,(e.y-H.y)*1.2)-e.r<r)treffe(e,hieb()*1.3,H.x,H.y);froschHieb(H.x,H.y,r)}
 
 /* ---------- Schwierigkeit ----------
-   Der Anfang bleibt leicht. Danach wachsen die Gegner mit deinem Level mit, in jedem Gebiet innerhalb einer Spanne:
+   Der Anfang bleibt leicht. Im Flüsterwald wachsen die Gegner mit deinem Level mit. Ab dem Dschungel haben sie feste Werte (GF, DGK in daten.js): Wer Level überspringt, merkt es.
+   Spanne im Flüsterwald:
    ab = Level, ab dem es losgeht, bis = danach wird man wieder stärker als das Gebiet. */
 const SPANNE=[[3,15],[12,26],[21,36],[30,46],[39,60]];
 const drall=z=>{const[a,b]=SPANNE[z]||SPANNE[0];return cl(S.lv,a,b)-a};
-const MITHP=[.11,.085,.075,.07,.065],MITD=[.055,.05,.045,.045,.04];
+const MITHP=[.11,0,0,0,0],MITD=[.055,0,0,0,0];
 // Tempo der Angriffe: höhere Level lassen weniger Pause, spätere Gebiete auch
-const hast=()=>{const z=Z=='welt'?Math.max(0,gebiet(H.x,H.y)):dgZ();return Math.max(.62,1-drall(z)*.014-z*.045)};
+const hast=()=>{const z=Z=='welt'?Math.max(0,gebiet(H.x,H.y)):dgZ();return Math.max(.62,1-(z?.1:drall(0)*.014)-z*.045)};
 /* Anführer und Streuner mit Namen haben je Gebiet eine eigene Art. Das ist die neue Aufgabe jedes Gebiets. */
 const ANFART=[{n:'Rindenpanzer',c:'#c89058',t:'Der Anführer trägt einen Panzer aus Rinde. Drehschlag, dritter Hieb und Pflanzen brechen ihn.'},{n:'Giftblut',c:'#a8e040',t:'Der Anführer hat Gift im Blut. Geh weg, sobald er fällt.'},{n:'Nebelhaut',c:'#80d8d0',t:'Der Nebel heilt diesen Anführer. Lass ihm keine Pause, sonst wächst alles nach.'},{n:'Glutspur',c:'#ff9040',t:'Der Boden brennt, wo dieser Anführer läuft. Bleib nicht in seiner Spur stehen.'},{n:'Schattensprung',c:'#b070f0',t:'Dieser Anführer verschwindet und taucht hinter dir auf. Dreh dich um!'}];
 function artGeben(e,z){if(S.lv<4||e.d.boss)return;e.art=z;if(z==0||z>1&&e.mini){e.rind=e.rmx=e.mx*.28}}
@@ -86,4 +87,4 @@ const heimK=p=>HEIMAT[p]>0&&H&&HEIMAT[p]==(Z=='welt'?gebiet(H.x,H.y):dgZ())?1.3:
 /* Flüche für Dungeons: freiwillig schwerer, dafür mehr Beute */
 const FLUCH={zorn:['Fluch des Zorns','Gegner machen 40 % mehr Schaden.'],eile:['Fluch der Eile','Gegner greifen viel schneller an.'],durst:['Fluch des Durstes','Mondwasser heilt nur halb so viel.']};
 let fluchN=[];const fluchAn=k=>!!DG&&fluchN.includes(k),fluchLohn=()=>1+.4*(DG?fluchN.length:0);
-const HEIMN=['','im Dschungel','im Nebelmoor','in der Dornenwüste','am Urbaum'],wachsK=()=>(1-.08*B('kr6'))*(hatD('kanne')?.75:1);
+const HEIMN=['','im Dschungel','im Nebelmoor','in der Dornenwüste','am Urbaum'],wachsK=()=>(1-.12*B('kr6'))*(hatD('kanne')?.75:1);
